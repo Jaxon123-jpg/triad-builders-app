@@ -1,0 +1,12 @@
+{
+  "name": "new-construction-search-database",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builder directory reader for the Greensboro Builders Association",
+  "scripts": {
+    "scrape": "node scrape-builders.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  }
+}
