@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "key": "Mungo Homes|Brooke Hill",
+    "builderName": "Mungo Homes",
+    "communityName": "Brooke Hill",
+    "town": "Lewisville",
+    "url": "https://www.mungo.com/communities/the-triad/lewisville/brooke-hill",
+    "zipCode": "27023",
+    "contactPhone": "8037499000",
+    "contactEmail": "",
+    "contactSource": "Automatically checked builder/community page",
+    "priceRange": "Not posted; contact builder for current pricing",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "No price range found on available listings",
+    "removedDate": "2026-11-18",
+    "removalReason": "Builder/community page indicates the community is sold out or closed"
+  },
+  {
+    "key": "Mungo Homes|Rogers Spring",
+    "builderName": "Mungo Homes",
+    "communityName": "Rogers Spring",
+    "town": "Graham",
+    "url": "https://www.mungo.com/communities/beaufort-sc-",
+    "zipCode": "27253",
+    "status": "Now selling",
+    "priceRange": "Low $400s – Low $500s",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "Builder/community website (checked 2026-11-17)",
+    "contactPhone": "8037499000",
+    "contactEmail": "",
+    "contactSource": "Automatically checked builder/community page",
+    "removedDate": "2026-11-18",
+    "removalReason": "Builder/community page indicates the community is sold out or closed"
+  }
+]
