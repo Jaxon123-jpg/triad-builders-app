@@ -44,6 +44,10 @@ const BUILDER_INDEX_URLS = {
   ]
 };
 
+const BUILDER_COMMUNITY_FALLBACK_URLS = {
+  'Eastwood Homes': ['https://www.eastwoodhomes.com/index.php/division/triad']
+};
+
 const requestCache = new Map();
 const hostQueues = new Map();
 const lastRequestAt = new Map();
@@ -253,14 +257,11 @@ function priceFromText(value, includeRounded) {
     const amount = Number(exactMatch[1].replace(/[$,\s]/g, ''));
     const after = text.slice(exactMatch.index + exactMatch[0].length, exactMatch.index + exactMatch[0].length + 30);
     const context = text.slice(Math.max(0, exactMatch.index - 45), exactMatch.index + exactMatch[0].length + 30);
-    if (amount < 50000 || /(?:\/\s*(?:mo(?:nth)?|wk|week)|per\s+month|monthly)\b/i.test(after)) continue;
+    if (amount < 100000 || /(?:\/\s*(?:mo(?:nth)?|wk|week)|per\s+month|monthly)\b/i.test(after)) continue;
     if (/(?:save|savings|incentive|discount|closing\s+costs?|credit|rebate)\b/i.test(context)) continue;
     return clean(exactMatch[0]).replace(/\s+/g, ' ');
   }
   if (!includeRounded) return '';
-
-  const availableHomePrices = inventoryStartingPrice(text);
-  if (availableHomePrices) return availableHomePrices;
 
   const amount = String.raw`\$\s?\d{1,3}(?:,\d{3})+(?:\.\d{2})?|\$\s?(?:(?:low|mid|high|upper)\s+)?\d{2,3}\s?(?:k|['’]?s)`;
   const contextual = new RegExp(String.raw`(?:start(?:ing)?\s+(?:at|from|in)|priced\s+(?:from|at|in)|prices?\s+(?:start(?:ing)?\s+at|from)|homes?\s+(?:from|in|start(?:ing)?\s+(?:at|from|in))|from)\s+(?:the\s+)?(${amount})(?:\s*(?:to|through|[-–—])\s*(${amount}))?`, 'ig');
@@ -275,7 +276,7 @@ function priceFromText(value, includeRounded) {
     const secondAmount = amountValue(match[2]);
     const after = text.slice(match.index + match[0].length, match.index + match[0].length + 30);
     const matchContext = text.slice(Math.max(0, match.index - 45), match.index + match[0].length + 30);
-    if (firstAmount === null || firstAmount < 50000 || (secondAmount !== null && secondAmount < 50000)) continue;
+    if (firstAmount === null || firstAmount < 100000 || (secondAmount !== null && secondAmount < 100000)) continue;
     if (/(?:\/\s*(?:mo(?:nth)?|wk|week)|per\s+month|monthly)\b/i.test(after)) continue;
     if (/(?:save|savings|incentive|discount|closing\s+costs?|credit|rebate)\b/i.test(matchContext)) continue;
     return clean(match[0]).replace(/\s+/g, ' ');
@@ -283,19 +284,6 @@ function priceFromText(value, includeRounded) {
 
   const range = text.match(new RegExp(String.raw`(?:price\s+range|homes?\s+range|priced\s+between)\s*(?:is|of|:)?\s*(${amount})\s*(?:to|through|[-–—])\s*(${amount})`, 'i'));
   return range ? clean(range[0]) : '';
-}
-
-function inventoryStartingPrice(text) {
-  const prices = [];
-  for (const match of text.matchAll(/\$\s?([\d,]{4,})(?:\.\d{2})?/g)) {
-    const value = Number(match[1].replace(/,/g, ''));
-    if (value < 50000) continue;
-    const before = text.slice(Math.max(0, match.index - 30), match.index);
-    const after = text.slice(match.index + match[0].length, match.index + match[0].length + 40);
-    if (/save\s*$|closing costs\s*$|incentive\s*$|rebate\s*$|credit\s*$/i.test(before) || /^\s*(?:off|closing costs|incentive|rebate|credit)\b/i.test(after)) continue;
-    prices.push(value);
-  }
-  return prices.length ? `From $${Math.min(...prices).toLocaleString('en-US')}` : '';
 }
 
 function extractContact($) {
@@ -480,6 +468,16 @@ function communitySpecificText($, communityName, pageText) {
   }
 
   let best = '';
+  $('h2, h3, h4, [class*="community-name"], [class*="community-title"], [class*="card-title"]').each((_, heading) => {
+    const headingText = clean($(heading).text()).toLowerCase().replace(/^the\s+/, '');
+    if (!headingText.includes(target) && !headingText.includes(compactTarget)) return;
+    for (const ancestor of [heading, ...$(heading).parents().toArray().slice(0, 7)]) {
+      const text = clean($(ancestor).text());
+      if (!text.toLowerCase().includes(target) && !text.toLowerCase().includes(compactTarget)) continue;
+      if (text.length > 1200 || !/(?:\$\s?\d|sold\s*out|call for (?:current )?pricing|call for information)/i.test(text)) continue;
+      if (!best || text.length < best.length) best = text;
+    }
+  });
   $('a[href]').each((_, anchor) => {
     const anchorText = clean($(anchor).text()).toLowerCase().replace(/^the\s+/, '');
     if (!anchorText.includes(target) && !anchorText.includes(compactTarget)) return;
@@ -529,6 +527,14 @@ function isCommunityDetail(title, url, pageText, zipCode) {
 async function updateKnownCommunities(communities, archive, zipCoordinates, checkedDate) {
   let checked = 0, pricesChanged = 0, removed = 0, unavailable = 0, sharedUnparsed = 0;
   const kept = [];
+  const fallbackPagesByBuilder = new Map();
+  const buildersNeedingFallback = [...new Set(communities.map(item => item.builderName))]
+    .filter(builderName => BUILDER_COMMUNITY_FALLBACK_URLS[builderName]);
+  const fallbackResults = await mapWithConcurrency(buildersNeedingFallback, CONCURRENCY, async builderName => {
+    const pages = await Promise.all(BUILDER_COMMUNITY_FALLBACK_URLS[builderName].map(fetchPage));
+    return [builderName, pages.find(page => page.ok && page.$) || null];
+  });
+  for (const [builderName, page] of fallbackResults) if (page) fallbackPagesByBuilder.set(builderName, page);
   const namesBySource = new Map();
   for (const community of communities) {
     const source = community.priceRangeSourceUrl || community.url;
@@ -537,8 +543,16 @@ async function updateKnownCommunities(communities, archive, zipCoordinates, chec
   }
   await mapWithConcurrency(communities, CONCURRENCY, async community => {
     const sourceUrl = community.priceRangeSourceUrl || community.url;
-    const sharedPage = (namesBySource.get(sourceUrl)?.size || 0) > 1;
-    const result = await fetchPage(sourceUrl);
+    let sharedPage = (namesBySource.get(sourceUrl)?.size || 0) > 1;
+    let result = await fetchPage(sourceUrl);
+    if ((!result.ok || !result.$) && !sharedPage) {
+      const fallback = fallbackPagesByBuilder.get(community.builderName);
+      if (fallback && communitySpecificText(fallback.$, community.communityName, fallback.pageText)) {
+        result = fallback;
+        sharedPage = true;
+        console.log(`Using regional listing fallback for ${community.builderName} — ${community.communityName}.`);
+      }
+    }
     if (!result.ok || !result.$) {
       unavailable++;
       if (!sharedPage && [404, 410].includes(result.status)) {
