@@ -21,6 +21,8 @@ const COMMUNITY_SIGNAL = /new homes?|new construction|now selling|coming soon|mo
 const SOLD_OUT_SIGNAL = /sold\s*out|no\s+(?:new\s+)?homes?\s+(?:are\s+)?(?:available|remaining)|all\s+homes?\s+(?:are\s+)?sold|community\s+(?:is\s+)?closed|final\s+home\s+sold/i;
 const MISSING_PAGE_SIGNAL = /page not found|404\s+(?:error|not found)|we (?:could not|can't) find (?:this|the) page|this community (?:page )?could not be found|this page is no longer available/i;
 const GENERIC_TITLES = /^(?:home|homes|new homes?|new home communities|communities|neighborhoods|locations|available homes?|find a home|home page|welcome)$/i;
+const NON_COMMUNITY_TITLES = /^(?:about us|blog|careers|financing(?: your new home)?|floor plans?|have a question\??|land acquisition|maintenance tips|meet the team|our galleries|our process|realtors|testimonials|warranty|available homes and homesites|available properties|homes\s*\+\s*lots for sale)$/i;
+const NON_COMMUNITY_PATHS = /\/(?:about-us|blog|careers|financing|floor-plans|contact-us|land-acquisition|maintenance-tips|meet-the-team|our-galleries|our-process|realtors|testimonials|warranty|availableproperties)\/?$/i;
 
 // Regional builder landing pages provide stronger discovery coverage than a homepage alone.
 const BUILDER_INDEX_URLS = {
@@ -213,40 +215,10 @@ function communityPageText($, fallbackText) {
   return text.split(/\b(?:nearby communities|communities nearby|related communities)\b/i)[0];
 }
 
-function priceFromPage($, pageText, expectedCommunityName = '') {
-  const text = clean(pageText);
-  const exactTextPrice = priceFromText(text, false);
-  if (exactTextPrice) return exactTextPrice;
-  const expectedName = clean(expectedCommunityName).toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
-
-  for (const script of $('script[type="application/ld+json"]').toArray()) {
-    try {
-      const stack = [{ value: JSON.parse($(script).contents().text()), inCommunityScope: !expectedName }];
-      while (stack.length) {
-        const { value, inCommunityScope } = stack.pop();
-        if (Array.isArray(value)) {
-          stack.push(...value.map(item => ({ value: item, inCommunityScope })));
-          continue;
-        }
-        if (!value || typeof value !== 'object') continue;
-        const schemaName = clean(value.name || value.headline).toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
-        const matchesCommunity = inCommunityScope || !expectedName || schemaName.includes(expectedName);
-        const offers = value.offers;
-        const offerList = Array.isArray(offers) ? offers : [offers];
-        const prices = matchesCommunity ? offerList.flatMap(offer => offer && typeof offer === 'object'
-          ? [offer.lowPrice, offer.highPrice, offer.price].map(Number).filter(price => Number.isFinite(price) && price > 10000)
-          : []) : [];
-        if (prices.length) {
-          const low = Math.min(...prices).toLocaleString('en-US');
-          return `From $${low}`;
-        }
-        stack.push(...Object.values(value).filter(item => item && typeof item === 'object')
-          .map(item => ({ value: item, inCommunityScope: matchesCommunity })));
-      }
-    } catch {}
-  }
-
-  return priceFromText(text, true);
+function priceFromPage(pageText) {
+  // Use visible, community-scoped text only. JSON-LD offers and inventory cards can contain
+  // a different plan's or a nearby community's price and are not safe starting-price sources.
+  return priceFromText(pageText, true);
 }
 
 function priceFromText(value, includeRounded) {
@@ -518,6 +490,7 @@ function communityTitle($, schemaName, pageUrl) {
 function isCommunityDetail(title, url, pageText, zipCode) {
   if (!title || GENERIC_TITLES.test(title) || !zipCode) return false;
   const lastSegment = new URL(url).pathname.split('/').filter(Boolean).at(-1) || '';
+  if (NON_COMMUNITY_TITLES.test(clean(title)) || NON_COMMUNITY_PATHS.test(new URL(url).pathname)) return false;
   if (/^(?:communities|neighbou?rhoods?|new[-_]?homes?|locations?|home[-_]?search|greensboro|triad)$/i.test(lastSegment)) return false;
   if (!DISCOVERY_PATH.test(url) && !COMMUNITY_SIGNAL.test(pageText)) return false;
   if (/^(?:new homes?|communities|neighborhoods|locations|home)$/i.test(title)) return false;
@@ -635,7 +608,7 @@ async function updateKnownCommunities(communities, archive, zipCoordinates, chec
 
     const nextPrice = sharedPage
       ? priceFromText(specificText, true)
-      : priceFromPage(result.$, specificText, community.communityName);
+      : priceFromPage(specificText);
     if (nextPrice) {
       const priceChanged = nextPrice !== community.priceRange;
       if (priceChanged) pricesChanged++;
@@ -761,7 +734,7 @@ async function discoverBuilderPages(builders, communities, zipCoordinates, cover
     if (existingKeys.has(uniqueKey)) return;
 
     const contact = extractContact(result.$);
-    const priceRange = priceFromPage(result.$, result.pageText, name);
+    const priceRange = priceFromPage(communityPageText(result.$, result.pageText));
     const record = {
       key: `${candidate.builderName}|${name}`,
       builderName: candidate.builderName,
@@ -845,14 +818,34 @@ async function main() {
   const discoveryOnly = args.has('--discovery-only');
   if (knownOnly && discoveryOnly) throw new Error('Choose either --known-only or --discovery-only, not both.');
   const checkedDate = easternDate();
+  const activeCommunities = [];
+  let nonCommunityPagesRemoved = 0;
+  for (const community of communities) {
+    const name = clean(community.communityName);
+    const pathMatches = (() => {
+      try { return NON_COMMUNITY_PATHS.test(new URL(community.url).pathname); }
+      catch { return false; }
+    })();
+    if (!NON_COMMUNITY_TITLES.test(name) && !pathMatches) {
+      activeCommunities.push(community);
+      continue;
+    }
+    archive.push({
+      ...community,
+      removedDate: checkedDate,
+      removalReason: 'Removed a builder navigation or inventory page that is not a new-home community'
+    });
+    nonCommunityPagesRemoved++;
+    console.log(`Removed non-community page: ${community.builderName} — ${name}`);
+  }
   const batch = discoveryOnly ? easternWeekdayBatch() : null;
   const discoveryBuilders = discoveryOnly
     ? builders.filter(builder => discoveryBatchForName(builder.builderName) === batch)
     : builders;
   console.log(`Refreshing ${discoveryOnly ? `builder discovery batch ${batch + 1}/${DISCOVERY_BATCH_COUNT}` : knownOnly ? 'known community pages' : 'known communities and builder sites'} (${checkedDate} Eastern).`);
   const result = discoveryOnly
-    ? { communities, checked: 0, pricesChanged: 0, removed: 0, unavailable: 0, sharedUnparsed: 0 }
-    : await updateKnownCommunities(communities, archive, zipCoordinates, checkedDate);
+    ? { communities: activeCommunities, checked: 0, pricesChanged: 0, removed: 0, unavailable: 0, sharedUnparsed: 0 }
+    : await updateKnownCommunities(activeCommunities, archive, zipCoordinates, checkedDate);
   const coverage = makeCoverage(zipCoordinates, result.communities);
   const discovery = knownOnly
     ? emptyDiscovery()
@@ -865,7 +858,7 @@ async function main() {
     a.builderName.localeCompare(b.builderName) || a.communityName.localeCompare(b.communityName));
   const uniqueArchive = [...new Map(archive.map(item => [`${item.key}|${item.removedDate}`, item])).values()];
   const incompleteReasons = [];
-  if (!discoveryOnly && result.checked < communities.length) incompleteReasons.push('Some existing community pages were not checked successfully.');
+  if (!discoveryOnly && result.checked < activeCommunities.length) incompleteReasons.push('Some existing community pages were not checked successfully.');
   if (result.unavailable > 0) incompleteReasons.push(`${result.unavailable} community pages were unavailable.`);
   if (result.sharedUnparsed > 0) incompleteReasons.push(`${result.sharedUnparsed} shared community records could not be isolated.`);
   if (discovery.discoveryPagesUnavailable > 0) {
@@ -888,9 +881,11 @@ async function main() {
     refreshScope: discoveryOnly ? 'builder-discovery-batch' : knownOnly ? 'known-community-refresh' : 'full-refresh',
     discoveryBatch: discoveryOnly ? batch + 1 : null,
     discoveryBatchCount: discoveryOnly ? DISCOVERY_BATCH_COUNT : null,
-    knownCommunitiesTotal: communities.length,
+    knownCommunitiesTotal: activeCommunities.length,
     knownCommunitiesChecked: result.checked,
-    communityCheckCoverage: Number((result.checked / communities.length).toFixed(3)),
+    communityCheckCoverage: activeCommunities.length
+      ? Number((result.checked / activeCommunities.length).toFixed(3))
+      : 1,
     builderSitesTotal: discovery.sitesTotal,
     builderSitesChecked: discovery.sitesChecked,
     builderSiteCoverage: discovery.sitesTotal
@@ -909,7 +904,7 @@ async function main() {
     sharedPageRecordsUnparsed: result.sharedUnparsed,
     pricesChanged: result.pricesChanged,
     communitiesAdded: added,
-    communitiesRemoved: result.removed
+    communitiesRemoved: result.removed + nonCommunityPagesRemoved
   };
 
   await Promise.all([
@@ -918,7 +913,7 @@ async function main() {
     fs.writeFile(ARCHIVE_FILE, `${JSON.stringify(uniqueArchive, null, 2)}\n`, 'utf8'),
     fs.writeFile(SYNC_FILE, `${JSON.stringify(sync, null, 2)}\n`, 'utf8')
   ]);
-  console.log(`Refresh complete: ${result.checked} pages checked, ${result.unavailable} page fetch failures, ${result.sharedUnparsed} shared-page records needing review, ${result.pricesChanged} price updates, ${added} new communities, ${result.removed} removals.`);
+  console.log(`Refresh complete: ${result.checked} pages checked, ${result.unavailable} page fetch failures, ${result.sharedUnparsed} shared-page records needing review, ${result.pricesChanged} price updates, ${added} new communities, ${result.removed + nonCommunityPagesRemoved} removals.`);
 }
 
 main().catch(error => {
