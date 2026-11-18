@@ -8,6 +8,7 @@ const directoryView = document.querySelector('#directory-view');
 const mapView = document.querySelector('#map-view');
 const mapElement = document.querySelector('#community-map');
 const mapStatus = document.querySelector('#map-status');
+const refreshNote = document.querySelector('#community-refresh-note');
 const panelTitle = document.querySelector('#map-panel-title');
 const panelHelp = document.querySelector('#map-panel-help');
 const quickList = document.querySelector('#zip-quick-list');
@@ -286,12 +287,21 @@ Promise.all([
     if (!response.ok) throw new Error('Could not load data.json');
     return response.json();
   }),
-  fetch('./communities.json').then(response => response.ok ? response.json() : [])
+  fetch('./communities.json', { cache: 'no-store' }).then(response => response.ok ? response.json() : [])
     .catch(() => []),
-  fetch('./zip-coordinates.json').then(response => response.ok ? response.json() : ({}))
-    .catch(() => ({}))
+  fetch('./zip-coordinates.json', { cache: 'no-store' }).then(response => response.ok ? response.json() : ({}))
+    .catch(() => ({})),
+  fetch('./community-sync.json', { cache: 'no-store' }).then(response => response.ok ? response.json() : null)
+    .catch(() => null)
 ])
-  .then(([data, communityData, coordinateData]) => {
+  .then(([data, communityData, coordinateData, syncInfo]) => {
+    if (syncInfo?.lastCheckedAt && refreshNote) {
+      const checkedAt = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short'
+      }).format(new Date(syncInfo.lastCheckedAt));
+      const unavailable = Number(syncInfo.communityPagesUnavailable || 0);
+      refreshNote.textContent = `Last community check: ${checkedAt} ET. ${syncInfo.knownCommunitiesChecked || 0} community pages checked${unavailable ? `; ${unavailable} could not be reached` : ''}.`;
+    }
     builders = Array.isArray(data)
       ? data.filter(builder =>
         (builder.services || '').split(',').some(service => service.trim().toLowerCase() === 'residential builder') &&

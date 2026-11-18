@@ -159,6 +159,10 @@ function extractCommunityAddress($, schemaEntities, knownZip, townByZip) {
 }
 
 function priceFromPage($, pageText) {
+  const text = clean(pageText);
+  const exactTextPrice = priceFromText(text, false);
+  if (exactTextPrice) return exactTextPrice;
+
   for (const script of $('script[type="application/ld+json"]').toArray()) {
     try {
       const stack = [JSON.parse($(script).contents().text())];
@@ -173,15 +177,27 @@ function priceFromPage($, pageText) {
           : []);
         if (prices.length) {
           const low = Math.min(...prices).toLocaleString('en-US');
-          const high = Math.max(...prices).toLocaleString('en-US');
-          return low === high ? `From $${low}` : `$${low}–$${high}`;
+          return `From $${low}`;
         }
         stack.push(...Object.values(value).filter(item => item && typeof item === 'object'));
       }
     } catch {}
   }
 
-  const text = clean(pageText);
+  return priceFromText(text, true);
+}
+
+function priceFromText(value, includeRounded) {
+  const text = clean(value);
+  const exactAmount = String.raw`\$\s?\d{1,3}(?:,\d{3})+(?:\.\d{2})?`;
+  const exactStartingPrice = new RegExp(String.raw`(?:start(?:ing)?\s+(?:at|from|in)|priced\s+(?:from|at|in)|prices?\s+(?:start(?:ing)?\s+at|from)|homes?\s+(?:from|in|start(?:ing)?\s+(?:at|from|in))|from)\s+(?:the\s+)?(${exactAmount})`, 'i');
+  const exactMatch = text.match(exactStartingPrice);
+  if (exactMatch) return clean(exactMatch[0]).replace(/\s+/g, ' ');
+  if (!includeRounded) return '';
+
+  const availableHomePrices = inventoryStartingPrice(text);
+  if (availableHomePrices) return availableHomePrices;
+
   const amount = String.raw`\$\s?\d{1,3}(?:,\d{3})+(?:\.\d{2})?|\$\s?(?:(?:low|mid|high|upper)\s+)?\d{2,3}\s?(?:k|['’]?s)`;
   const contextual = new RegExp(String.raw`(?:start(?:ing)?\s+(?:at|from|in)|priced\s+(?:from|at|in)|prices?\s+(?:start(?:ing)?\s+at|from)|homes?\s+(?:from|in|start(?:ing)?\s+(?:at|from|in))|from)\s+(?:the\s+)?(${amount})(?:\s*(?:to|through|[-–—])\s*(${amount}))?`, 'i');
   const match = text.match(contextual);
@@ -189,6 +205,19 @@ function priceFromPage($, pageText) {
 
   const range = text.match(new RegExp(String.raw`(?:price\s+range|homes?\s+range|priced\s+between)\s*(?:is|of|:)?\s*(${amount})\s*(?:to|through|[-–—])\s*(${amount})`, 'i'));
   return range ? clean(range[0]) : '';
+}
+
+function inventoryStartingPrice(text) {
+  const prices = [];
+  for (const match of text.matchAll(/\$\s?([\d,]{4,})(?:\.\d{2})?/g)) {
+    const value = Number(match[1].replace(/,/g, ''));
+    if (value < 50000) continue;
+    const before = text.slice(Math.max(0, match.index - 30), match.index);
+    const after = text.slice(match.index + match[0].length, match.index + match[0].length + 40);
+    if (/save\s*$|closing costs\s*$|incentive\s*$|rebate\s*$|credit\s*$/i.test(before) || /^\s*(?:off|closing costs|incentive|rebate|credit)\b/i.test(after)) continue;
+    prices.push(value);
+  }
+  return prices.length ? `From $${Math.min(...prices).toLocaleString('en-US')}` : '';
 }
 
 function extractContact($) {
@@ -340,6 +369,35 @@ function isSoldOut(text) {
   return SOLD_OUT_SIGNAL.test(text);
 }
 
+function communitySpecificText($, communityName, pageText) {
+  const target = clean(communityName).toLowerCase().replace(/^the\s+/, '');
+  const compactTarget = target.replace(/\s+\([^)]*\)$/, '');
+  const heading = clean($('main h1, h1').first().text()).toLowerCase();
+  if (heading.includes(target) || (compactTarget !== target && heading.includes(compactTarget))) {
+    return pageText.split(/\b(?:nearby communities|communities nearby|related communities)\b/i)[0];
+  }
+
+  let best = '';
+  $('a[href]').each((_, anchor) => {
+    const anchorText = clean($(anchor).text()).toLowerCase().replace(/^the\s+/, '');
+    if (!anchorText.includes(target) && !anchorText.includes(compactTarget)) return;
+    for (const ancestor of $(anchor).parents().toArray().slice(0, 7)) {
+      const text = clean($(ancestor).text());
+      if (!text.toLowerCase().includes(target) && !text.toLowerCase().includes(compactTarget)) continue;
+      if (text.length > 1200 || !/(?:\$\s?\d|sold\s*out|call for (?:current )?pricing|call for information)/i.test(text)) continue;
+      if (!best || text.length < best.length) best = text;
+    }
+  });
+  return best;
+}
+
+function communitySoldOut($, pageText, communityName, sharedPage) {
+  const relevantText = sharedPage
+    ? communitySpecificText($, communityName, pageText)
+    : pageText.split(/\b(?:nearby communities|communities nearby|related communities)\b/i)[0];
+  return isSoldOut(relevantText);
+}
+
 function recordUnavailable(community, checkedDate, status) {
   community.unavailableChecks = (community.unavailableChecks || 0) + 1;
   community.lastUnavailableDate = checkedDate;
@@ -367,12 +425,21 @@ function isCommunityDetail(title, url, pageText, zipCode) {
 }
 
 async function updateKnownCommunities(communities, archive, zipCoordinates, checkedDate) {
-  let checked = 0, pricesChanged = 0, removed = 0;
+  let checked = 0, pricesChanged = 0, removed = 0, unavailable = 0, sharedUnparsed = 0;
   const kept = [];
+  const namesBySource = new Map();
+  for (const community of communities) {
+    const source = community.priceRangeSourceUrl || community.url;
+    if (!namesBySource.has(source)) namesBySource.set(source, new Set());
+    namesBySource.get(source).add(community.communityName.toLowerCase());
+  }
   await mapWithConcurrency(communities, CONCURRENCY, async community => {
-    const result = await fetchPage(community.priceRangeSourceUrl || community.url);
+    const sourceUrl = community.priceRangeSourceUrl || community.url;
+    const sharedPage = (namesBySource.get(sourceUrl)?.size || 0) > 1;
+    const result = await fetchPage(sourceUrl);
     if (!result.ok || !result.$) {
-      if ([404, 410].includes(result.status)) {
+      unavailable++;
+      if (!sharedPage && [404, 410].includes(result.status)) {
         checked++;
         const isGone = result.status === 410 || recordUnavailable(community, checkedDate, result.status);
         if (isGone) {
@@ -381,14 +448,46 @@ async function updateKnownCommunities(communities, archive, zipCoordinates, chec
           console.log(`Removed unavailable listing after repeated checks: ${community.builderName} — ${community.communityName}`);
           return;
         }
+      } else if (sharedPage) {
+        sharedUnparsed++;
+        community.priceFetchFailures = (community.priceFetchFailures || 0) + 1;
+        community.lastPriceFetchFailure = checkedDate;
+        if (community.priceFetchFailures >= 7 && community.priceRange) {
+          community.priceRange = '';
+          community.priceRangeSource = 'Unable to verify current price; contact builder';
+          pricesChanged++;
+        }
+      } else {
+        community.priceFetchFailures = (community.priceFetchFailures || 0) + 1;
+        community.lastPriceFetchFailure = checkedDate;
+        if (community.priceFetchFailures >= 7 && community.priceRange) {
+          community.priceRange = '';
+          community.priceRangeSource = 'Unable to verify current price; contact builder';
+          pricesChanged++;
+        }
+        console.warn(`Could not verify ${community.builderName} — ${community.communityName}: HTTP ${result.status || 'network error'}`);
       }
       kept.push(community);
       return;
     }
 
     checked++;
+    const specificText = sharedPage ? communitySpecificText(result.$, community.communityName, result.pageText) : result.pageText;
+    if (sharedPage && !specificText) {
+      sharedUnparsed++;
+      community.priceFetchFailures = (community.priceFetchFailures || 0) + 1;
+      community.lastPriceFetchFailure = checkedDate;
+      if (community.priceFetchFailures >= 7 && community.priceRange) {
+        community.priceRange = '';
+        community.priceRangeSource = 'Unable to verify current price; contact builder';
+        pricesChanged++;
+      }
+      console.warn(`Could not isolate ${community.builderName} — ${community.communityName} on a shared community page; kept its existing price and status.`);
+      kept.push(community);
+      return;
+    }
     community.priceRangeChecked = checkedDate;
-    if (MISSING_PAGE_SIGNAL.test(result.pageText)) {
+    if (MISSING_PAGE_SIGNAL.test(specificText)) {
       if (recordUnavailable(community, checkedDate, 200)) {
         archive.push({ ...community, removedDate: checkedDate, removalReason: 'Community page returned a not-found page for three consecutive checks' });
         removed++;
@@ -400,7 +499,9 @@ async function updateKnownCommunities(communities, archive, zipCoordinates, chec
     }
     delete community.unavailableChecks;
     delete community.lastUnavailableDate;
-    const soldOut = isSoldOut(result.pageText);
+    delete community.priceFetchFailures;
+    delete community.lastPriceFetchFailure;
+    const soldOut = communitySoldOut(result.$, result.pageText, community.communityName, sharedPage);
     if (soldOut) {
       archive.push({ ...community, removedDate: checkedDate, removalReason: 'Builder/community page indicates the community is sold out or closed' });
       removed++;
@@ -408,7 +509,7 @@ async function updateKnownCommunities(communities, archive, zipCoordinates, chec
       return;
     }
 
-    const nextPrice = priceFromPage(result.$, result.pageText);
+    const nextPrice = sharedPage ? priceFromText(specificText, true) : priceFromPage(result.$, result.pageText);
     if (nextPrice) {
       const priceChanged = nextPrice !== community.priceRange;
       if (priceChanged) pricesChanged++;
@@ -428,7 +529,7 @@ async function updateKnownCommunities(communities, archive, zipCoordinates, chec
     }
     kept.push(community);
   });
-  return { communities: kept, checked, pricesChanged, removed };
+  return { communities: kept, checked, pricesChanged, removed, unavailable, sharedUnparsed };
 }
 
 async function discoverBuilderPages(builders, communities, zipCoordinates, coverage, checkedDate) {
@@ -560,6 +661,8 @@ async function main() {
     lastCheckedEasternDate: checkedDate,
     knownCommunitiesChecked: result.checked,
     builderSitesChecked: discovery.sitesChecked,
+    communityPagesUnavailable: result.unavailable,
+    sharedPageRecordsUnparsed: result.sharedUnparsed,
     pricesChanged: result.pricesChanged,
     communitiesAdded: added,
     communitiesRemoved: result.removed
@@ -571,7 +674,7 @@ async function main() {
     fs.writeFile(ARCHIVE_FILE, `${JSON.stringify(uniqueArchive, null, 2)}\n`, 'utf8'),
     fs.writeFile(SYNC_FILE, `${JSON.stringify(sync, null, 2)}\n`, 'utf8')
   ]);
-  console.log(`Refresh complete: ${result.checked} pages checked, ${result.pricesChanged} price changes, ${added} new communities, ${result.removed} removals.`);
+  console.log(`Refresh complete: ${result.checked} pages checked, ${result.unavailable} page fetch failures, ${result.sharedUnparsed} shared-page records needing review, ${result.pricesChanged} price updates, ${added} new communities, ${result.removed} removals.`);
 }
 
 main().catch(error => {
