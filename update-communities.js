@@ -7,10 +7,11 @@ const COMMUNITY_FILE = path.join(ROOT, 'communities.json');
 const BUILDER_FILE = path.join(ROOT, 'data.json');
 const ZIP_FILE = path.join(ROOT, 'zip-coordinates.json');
 const ARCHIVE_FILE = path.join(ROOT, 'communities-archive.json');
-const SYNC_FILE = path.join(ROOT, 'community-sync.json');
+const SYNC_FILE = path.join(ROOT, process.env.SYNC_FILE || 'community-sync.json');
 const USER_AGENT = 'NewConstructionSearchDatabase/1.0 (daily community availability and price check)';
 const MAX_DISCOVERY_PAGES_PER_SITE = 50;
 const MAX_SITEMAP_URLS_PER_MAP = 500;
+const DISCOVERY_BATCH_COUNT = 7;
 const CONCURRENCY = 2;
 const MIN_REQUEST_GAP_MS = 1000;
 const MAX_FETCH_ATTEMPTS = 3;
@@ -797,6 +798,26 @@ async function readJson(file, fallback) {
   }
 }
 
+function discoveryBatchForName(name) {
+  let hash = 0;
+  for (const character of String(name).toLowerCase()) hash = (hash * 31 + character.charCodeAt(0)) | 0;
+  return Math.abs(hash) % DISCOVERY_BATCH_COUNT;
+}
+
+function easternWeekdayBatch(date = new Date()) {
+  const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(date);
+  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(weekday);
+}
+
+function emptyDiscovery() {
+  return {
+    added: 0, sitesChecked: 0, sitesTotal: 0,
+    discoveryPagesFound: 0, discoveryPagesSelected: 0, discoveryPagesOmitted: 0,
+    discoveryPagesTotal: 0, discoveryPagesChecked: 0, discoveryPagesUnavailable: 0,
+    builderIndexPagesTotal: 0, builderIndexPagesChecked: 0, builderIndexPagesUnavailable: 0
+  };
+}
+
 async function main() {
   const [communities, builders, zipCoordinates, archive] = await Promise.all([
     readJson(COMMUNITY_FILE, []),
@@ -805,12 +826,24 @@ async function main() {
     readJson(ARCHIVE_FILE, [])
   ]);
   if (!communities.length || !builders.length) throw new Error('Community or builder data is empty; no files were changed.');
+  const args = new Set(process.argv.slice(2));
+  const knownOnly = args.has('--known-only');
+  const discoveryOnly = args.has('--discovery-only');
+  if (knownOnly && discoveryOnly) throw new Error('Choose either --known-only or --discovery-only, not both.');
   const checkedDate = easternDate();
-  console.log(`Checking ${communities.length} known communities and builder sites for new communities (${checkedDate} Eastern).`);
-  const result = await updateKnownCommunities(communities, archive, zipCoordinates, checkedDate);
+  const batch = discoveryOnly ? easternWeekdayBatch() : null;
+  const discoveryBuilders = discoveryOnly
+    ? builders.filter(builder => discoveryBatchForName(builder.builderName) === batch)
+    : builders;
+  console.log(`Refreshing ${discoveryOnly ? `builder discovery batch ${batch + 1}/${DISCOVERY_BATCH_COUNT}` : knownOnly ? 'known community pages' : 'known communities and builder sites'} (${checkedDate} Eastern).`);
+  const result = discoveryOnly
+    ? { communities, checked: 0, pricesChanged: 0, removed: 0, unavailable: 0, sharedUnparsed: 0 }
+    : await updateKnownCommunities(communities, archive, zipCoordinates, checkedDate);
   const coverage = makeCoverage(zipCoordinates, result.communities);
-  const discovery = await discoverBuilderPages(builders, result.communities, zipCoordinates, coverage, checkedDate);
-  if (result.checked === 0 && discovery.sitesChecked === 0) {
+  const discovery = knownOnly
+    ? emptyDiscovery()
+    : await discoverBuilderPages(discoveryBuilders, result.communities, zipCoordinates, coverage, checkedDate);
+  if (result.checked === 0 && discovery.sitesChecked === 0 && discovery.builderIndexPagesChecked === 0) {
     throw new Error('No community or builder pages could be reached; existing data was left untouched.');
   }
   const added = discovery.added;
@@ -818,7 +851,7 @@ async function main() {
     a.builderName.localeCompare(b.builderName) || a.communityName.localeCompare(b.communityName));
   const uniqueArchive = [...new Map(archive.map(item => [`${item.key}|${item.removedDate}`, item])).values()];
   const incompleteReasons = [];
-  if (result.checked < communities.length) incompleteReasons.push('Some existing community pages were not checked successfully.');
+  if (!discoveryOnly && result.checked < communities.length) incompleteReasons.push('Some existing community pages were not checked successfully.');
   if (result.unavailable > 0) incompleteReasons.push(`${result.unavailable} community pages were unavailable.`);
   if (result.sharedUnparsed > 0) incompleteReasons.push(`${result.sharedUnparsed} shared community records could not be isolated.`);
   if (discovery.discoveryPagesUnavailable > 0) {
@@ -838,6 +871,9 @@ async function main() {
     lastCheckedEasternDate: checkedDate,
     status: incompleteReasons.length ? 'partial' : 'complete',
     incompleteReasons,
+    refreshScope: discoveryOnly ? 'builder-discovery-batch' : knownOnly ? 'known-community-refresh' : 'full-refresh',
+    discoveryBatch: discoveryOnly ? batch + 1 : null,
+    discoveryBatchCount: discoveryOnly ? DISCOVERY_BATCH_COUNT : null,
     knownCommunitiesTotal: communities.length,
     knownCommunitiesChecked: result.checked,
     communityCheckCoverage: Number((result.checked / communities.length).toFixed(3)),

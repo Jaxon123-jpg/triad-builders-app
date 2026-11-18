@@ -292,21 +292,31 @@ Promise.all([
   fetch('./zip-coordinates.json', { cache: 'no-store' }).then(response => response.ok ? response.json() : ({}))
     .catch(() => ({})),
   fetch('./community-sync.json', { cache: 'no-store' }).then(response => response.ok ? response.json() : null)
+    .catch(() => null),
+  fetch('./community-discovery-sync.json', { cache: 'no-store' }).then(response => response.ok ? response.json() : null)
     .catch(() => null)
 ])
-  .then(([data, communityData, coordinateData, syncInfo]) => {
-    if (syncInfo?.lastCheckedAt && refreshNote) {
-      const checkedAt = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short'
-      }).format(new Date(syncInfo.lastCheckedAt));
-      const unavailable = Number(syncInfo.communityPagesUnavailable || 0);
-      const status = syncInfo.status === 'partial' ? 'Update incomplete. ' : '';
-      const checked = syncInfo.knownCommunitiesChecked || 0;
-      const total = syncInfo.knownCommunitiesTotal || checked;
-      const indexesChecked = Number(syncInfo.builderIndexPagesChecked || 0);
-      const indexesTotal = Number(syncInfo.builderIndexPagesTotal || 0);
-      const indexStatus = indexesTotal ? ` ${indexesChecked}/${indexesTotal} regional builder listings checked.` : '';
-      refreshNote.textContent = `${status}Last community check: ${checkedAt} ET. ${checked}/${total} community pages checked${unavailable ? `; ${unavailable} could not be reached` : ''}.${indexStatus}`;
+  .then(([data, communityData, coordinateData, syncInfo, discoverySync]) => {
+    if (refreshNote) {
+      const notes = [];
+      if (syncInfo?.lastCheckedAt) {
+        const checkedAt = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short'
+        }).format(new Date(syncInfo.lastCheckedAt));
+        const unavailable = Number(syncInfo.communityPagesUnavailable || 0);
+        const status = syncInfo.status === 'partial' ? 'Update incomplete. ' : '';
+        const checked = syncInfo.knownCommunitiesChecked || 0;
+        const total = syncInfo.knownCommunitiesTotal || checked;
+        notes.push(`${status}Last community check: ${checkedAt} ET. ${checked}/${total} community pages checked${unavailable ? `; ${unavailable} could not be reached` : ''}.`);
+      }
+      if (discoverySync?.lastCheckedAt) {
+        const discoveryAt = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short'
+        }).format(new Date(discoverySync.lastCheckedAt));
+        const discoveryStatus = discoverySync.status === 'partial' ? 'Discovery incomplete. ' : '';
+        notes.push(`${discoveryStatus}Last builder discovery: ${discoveryAt} ET (batch ${discoverySync.discoveryBatch}/${discoverySync.discoveryBatchCount}).`);
+      }
+      if (notes.length) refreshNote.textContent = notes.join(' ');
     }
     builders = Array.isArray(data)
       ? data.filter(builder =>
