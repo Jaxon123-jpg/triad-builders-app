@@ -10,8 +10,9 @@ const ARCHIVE_FILE = path.join(ROOT, 'communities-archive.json');
 const SYNC_FILE = path.join(ROOT, 'community-sync.json');
 const USER_AGENT = 'NewConstructionSearchDatabase/1.0 (daily community availability and price check)';
 const MAX_DISCOVERY_PAGES_PER_SITE = 50;
-const CONCURRENCY = 5;
-const MIN_REQUEST_GAP_MS = 500;
+const MAX_SITEMAP_URLS_PER_MAP = 500;
+const CONCURRENCY = 2;
+const MIN_REQUEST_GAP_MS = 1000;
 const MAX_FETCH_ATTEMPTS = 3;
 const REMOVED_ZIPS = new Set(['27537', '27021', '27028', '27299', '27205']);
 const DISCOVERY_PATH = /community|communities|neighbou?rhood|new[-_/ ]homes?|new[-_/ ]construction|move[-_/ ]in[-_/ ]ready|available[-_/ ]homes?|homes[-_/ ]for[-_/ ]sale|find[-_/ ]a[-_/ ]home|floor[-_/ ]plans?|our[-_/ ]homes|home[-_/ ]search|locations?/i;
@@ -261,9 +262,23 @@ function priceFromText(value, includeRounded) {
   if (availableHomePrices) return availableHomePrices;
 
   const amount = String.raw`\$\s?\d{1,3}(?:,\d{3})+(?:\.\d{2})?|\$\s?(?:(?:low|mid|high|upper)\s+)?\d{2,3}\s?(?:k|['’]?s)`;
-  const contextual = new RegExp(String.raw`(?:start(?:ing)?\s+(?:at|from|in)|priced\s+(?:from|at|in)|prices?\s+(?:start(?:ing)?\s+at|from)|homes?\s+(?:from|in|start(?:ing)?\s+(?:at|from|in))|from)\s+(?:the\s+)?(${amount})(?:\s*(?:to|through|[-–—])\s*(${amount}))?`, 'i');
-  const match = text.match(contextual);
-  if (match) return clean(match[0]).replace(/\s+/g, ' ');
+  const contextual = new RegExp(String.raw`(?:start(?:ing)?\s+(?:at|from|in)|priced\s+(?:from|at|in)|prices?\s+(?:start(?:ing)?\s+at|from)|homes?\s+(?:from|in|start(?:ing)?\s+(?:at|from|in))|from)\s+(?:the\s+)?(${amount})(?:\s*(?:to|through|[-–—])\s*(${amount}))?`, 'ig');
+  for (const match of text.matchAll(contextual)) {
+    const amountValue = value => {
+      if (!value) return null;
+      const normalized = value.toLowerCase().replace(/[$,\s]/g, '');
+      const number = Number.parseFloat(normalized);
+      return Number.isFinite(number) ? number * (/[ks]$/.test(normalized) ? 1000 : 1) : null;
+    };
+    const firstAmount = amountValue(match[1]);
+    const secondAmount = amountValue(match[2]);
+    const after = text.slice(match.index + match[0].length, match.index + match[0].length + 30);
+    const matchContext = text.slice(Math.max(0, match.index - 45), match.index + match[0].length + 30);
+    if (firstAmount === null || firstAmount < 50000 || (secondAmount !== null && secondAmount < 50000)) continue;
+    if (/(?:\/\s*(?:mo(?:nth)?|wk|week)|per\s+month|monthly)\b/i.test(after)) continue;
+    if (/(?:save|savings|incentive|discount|closing\s+costs?|credit|rebate)\b/i.test(matchContext)) continue;
+    return clean(match[0]).replace(/\s+/g, ' ');
+  }
 
   const range = text.match(new RegExp(String.raw`(?:price\s+range|homes?\s+range|priced\s+between)\s*(?:is|of|:)?\s*(${amount})\s*(?:to|through|[-–—])\s*(${amount})`, 'i'));
   return range ? clean(range[0]) : '';
@@ -343,6 +358,7 @@ function discoverableSitemapUrls(xml, baseUrl) {
   for (const match of xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)) {
     const url = absoluteUrl(match[1].replace(/&amp;/g, '&'), baseUrl);
     if (url && DISCOVERY_PATH.test(url)) urls.push(url);
+    if (urls.length >= MAX_SITEMAP_URLS_PER_MAP) break;
   }
   return [...new Set(urls)];
 }
