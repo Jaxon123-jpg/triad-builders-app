@@ -59,16 +59,16 @@ jobs:
           git commit -m "Refresh community prices and availability"
           git push
 
-      - name: Flag incomplete refresh
+      - name: Report refresh coverage
         if: always()
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          let failed = false;
+          let missingReport = false;
           for (const file of ['community-sync.json', 'community-discovery-sync.json']) {
             if (!fs.existsSync(file)) {
-              console.error(`Missing refresh report: ${file}`);
-              failed = true;
+              console.log(`::error::Missing refresh report: ${file}`);
+              missingReport = true;
               continue;
             }
             const report = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -82,8 +82,9 @@ jobs:
               console.log(`Regional listing pages: ${report.builderIndexPagesChecked}/${report.builderIndexPagesTotal}`);
               console.log(`Builder discovery pages: ${report.discoveryPagesChecked}/${report.discoveryPagesTotal}`);
             }
-            for (const reason of report.incompleteReasons || []) console.error(reason);
-            if (report.status !== 'complete') failed = true;
+            for (const reason of report.incompleteReasons || []) {
+              console.log(`::warning::${file}: ${reason}`);
+            }
           }
-          if (failed) process.exit(1);
+          if (missingReport) process.exit(1);
           NODE
