@@ -1,20 +1,5 @@
 [
   {
-    "key": "Arden Group, LLC dba Arden Homes|ABOUT US",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "ABOUT US",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/about-us",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/about-us",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
-  },
-  {
     "key": "Arden Group, LLC dba Arden Homes|Adams Estates",
     "builderName": "Arden Group, LLC dba Arden Homes",
     "communityName": "Adams Estates",
@@ -30,79 +15,19 @@
     "priceRangeSourceUrl": "https://www.ardenhomes.com/new-homes/north-carolina/lewisville/lewisville/adams-estates"
   },
   {
-    "key": "Arden Group, LLC dba Arden Homes|Blog ",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "Blog ",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/blog",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/blog",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
-  },
-  {
-    "key": "Arden Group, LLC dba Arden Homes|Careers",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "Careers",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/careers",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/careers",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
-  },
-  {
     "key": "Arden Group, LLC dba Arden Homes|Cottage Hill",
     "builderName": "Arden Group, LLC dba Arden Homes",
     "communityName": "Cottage Hill",
     "town": "Winston-Salem",
     "url": "https://www.ardenhomes.com/new-homes/north-carolina/winston-salem/winston-salem/cottage-hill",
     "zipCode": "27106",
-    "priceRange": "From $519,900",
+    "priceRange": "Starting in $500's",
     "priceRangeChecked": "2026-11-18",
     "priceRangeSource": "Automatically checked builder/community page",
     "contactPhone": "(336) 659-9503",
     "contactEmail": "crystal@ardenhomes.com",
     "contactSource": "Automatically checked builder/community page",
     "priceRangeSourceUrl": "https://www.ardenhomes.com/new-homes/north-carolina/winston-salem/winston-salem/cottage-hill"
-  },
-  {
-    "key": "Arden Group, LLC dba Arden Homes|Financing Your New Home",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "Financing Your New Home",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/financing",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/financing",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
-  },
-  {
-    "key": "Arden Group, LLC dba Arden Homes|Floor Plans",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "Floor Plans",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/floor-plans",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/floor-plans",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
   },
   {
     "key": "Arden Group, LLC dba Arden Homes|Gentry Farm",
@@ -119,21 +44,6 @@
     "contactEmail": "jerribannerhomes@gmail.com",
     "contactSource": "Automatically checked builder/community page",
     "priceRangeSourceUrl": "https://www.ardenhomes.com/new-homes/north-carolina/king/king/gentry-farm"
-  },
-  {
-    "key": "Arden Group, LLC dba Arden Homes|Have a Question?",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "Have a Question?",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/contact-us",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/contact-us",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
   },
   {
     "key": "Arden Group, LLC dba Arden Homes|Havenbrook",
@@ -166,36 +76,6 @@
     "priceRangeSourceUrl": "https://www.ardenhomes.com/new-homes/north-carolina/clemmons/clemmons/jasper-meadows"
   },
   {
-    "key": "Arden Group, LLC dba Arden Homes|Land Acquisition",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "Land Acquisition",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/land-acquisition",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/land-acquisition",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
-  },
-  {
-    "key": "Arden Group, LLC dba Arden Homes|Maintenance Tips",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "Maintenance Tips",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/maintenance-tips",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/maintenance-tips",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
-  },
-  {
     "key": "Arden Group, LLC dba Arden Homes|Meadowfield Terrace",
     "builderName": "Arden Group, LLC dba Arden Homes",
     "communityName": "Meadowfield Terrace",
@@ -209,21 +89,6 @@
     "contactEmail": "crystal@ardenhomes.com",
     "contactSource": "Automatically checked builder/community page",
     "priceRangeSourceUrl": "https://www.ardenhomes.com/new-homes/north-carolina/clemmons/clemmons/meadowfield-terrace"
-  },
-  {
-    "key": "Arden Group, LLC dba Arden Homes|Meet The Team",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "Meet The Team",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/about-us/meet-the-team",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/about-us/meet-the-team",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "aaron@ardenhomes.com",
-    "contactSource": "Automatically checked builder/community page"
   },
   {
     "key": "Arden Group, LLC dba Arden Homes|Montrachet",
@@ -316,51 +181,6 @@
     "contactSource": "Automatically checked builder/community page"
   },
   {
-    "key": "Arden Group, LLC dba Arden Homes|Our Galleries",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "Our Galleries",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/our-galleries",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/our-galleries",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
-  },
-  {
-    "key": "Arden Group, LLC dba Arden Homes|Our Process",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "Our Process",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/our-process",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/our-process",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
-  },
-  {
-    "key": "Arden Group, LLC dba Arden Homes|Realtors",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "Realtors",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/realtors",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/realtors",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
-  },
-  {
     "key": "Arden Group, LLC dba Arden Homes|Shady Brook Acres",
     "builderName": "Arden Group, LLC dba Arden Homes",
     "communityName": "Shady Brook Acres",
@@ -421,21 +241,6 @@
     "priceRangeSourceUrl": "https://www.ardenhomes.com/new-homes/north-carolina/winston-salem/winston-salem/terrace-at-chatham-lake"
   },
   {
-    "key": "Arden Group, LLC dba Arden Homes|Testimonials",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "Testimonials",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/testimonials",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/testimonials",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
-  },
-  {
     "key": "Arden Group, LLC dba Arden Homes|The Farm at Cedar Hollow",
     "builderName": "Arden Group, LLC dba Arden Homes",
     "communityName": "The Farm at Cedar Hollow",
@@ -449,21 +254,6 @@
     "priceRangeChecked": "2026-11-18",
     "priceRangeSource": "Automatically checked builder/community page",
     "priceRangeSourceUrl": "https://www.ardenhomes.com/new-homes/north-carolina/greensboro/greensboro/farm-at-cedar-hollow"
-  },
-  {
-    "key": "Arden Group, LLC dba Arden Homes|Warranty",
-    "builderName": "Arden Group, LLC dba Arden Homes",
-    "communityName": "Warranty",
-    "town": "Marshall St N Winston Salem",
-    "url": "https://www.ardenhomes.com/warranty",
-    "zipCode": "27101",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.ardenhomes.com/warranty",
-    "contactPhone": "(336) 659-9503",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
   },
   {
     "key": "Arden Group, LLC dba Arden Homes|Welden Village",
@@ -568,9 +358,9 @@
     "contactPhone": "3364514921",
     "contactEmail": "",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $570,000",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page",
+    "priceRangeSource": "Current price not clearly posted; contact builder",
     "priceRangeSourceUrl": "https://smithmarketinghomes.com/neighborhoods/treeline-trails"
   },
   {
@@ -596,9 +386,9 @@
     "url": "https://dstonebuilders.com/lions-gate/",
     "zipCode": "27455",
     "status": "Available homes",
-    "priceRange": "From $1,000,000",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page",
+    "priceRangeSource": "Current price not clearly posted; contact builder",
     "contactPhone": "336-215-7880",
     "contactEmail": "jeff.smith@allentate.com",
     "contactSource": "Automatically checked builder/community page",
@@ -612,7 +402,7 @@
     "url": "https://dstonebuilders.com/village-woods/",
     "zipCode": "27310",
     "status": "Available homes",
-    "priceRange": "From $669,000",
+    "priceRange": "Homes from the $600’s",
     "priceRangeChecked": "2026-11-18",
     "priceRangeSource": "Automatically checked builder/community page",
     "contactPhone": "336-215-1103",
@@ -662,9 +452,9 @@
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $346,252",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page"
+    "priceRangeSource": "Current price not clearly posted; contact builder"
   },
   {
     "key": "D.R. Horton|Baymeade",
@@ -767,9 +557,9 @@
     "contactPhone": "(336) 438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page",
-    "priceRange": "From $150,000",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page",
+    "priceRangeSource": "Current price not clearly posted; contact builder",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/pfafftown"
   },
   {
@@ -798,7 +588,7 @@
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $345,000",
+    "priceRange": "Starting in the $314s",
     "priceRangeChecked": "2026-11-18",
     "priceRangeSource": "Automatically checked builder/community page"
   },
@@ -842,9 +632,9 @@
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page",
-    "priceRange": "From $150,000",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page"
+    "priceRangeSource": "Current price not clearly posted; contact builder"
   },
   {
     "key": "D.R. Horton|Fiddlers Landing",
@@ -976,9 +766,9 @@
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $346,252",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page",
+    "priceRangeSource": "Current price not clearly posted; contact builder",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/graham/lacy-farm"
   },
   {
@@ -1128,9 +918,9 @@
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $346,252",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page"
+    "priceRangeSource": "Current price not clearly posted; contact builder"
   },
   {
     "key": "D.R. Horton|Quail Haven",
@@ -1158,9 +948,9 @@
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $346,252",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page"
+    "priceRangeSource": "Current price not clearly posted; contact builder"
   },
   {
     "key": "D.R. Horton|Skybrooke",
@@ -1173,9 +963,9 @@
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $346,252",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page"
+    "priceRangeSource": "Current price not clearly posted; contact builder"
   },
   {
     "builderName": "D.R. Horton",
@@ -1230,9 +1020,9 @@
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $344,490",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page"
+    "priceRangeSource": "Current price not clearly posted; contact builder"
   },
   {
     "builderName": "D.R. Horton",
@@ -1244,9 +1034,9 @@
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $346,252",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page"
+    "priceRangeSource": "Current price not clearly posted; contact builder"
   },
   {
     "builderName": "D.R. Horton",
@@ -1306,7 +1096,7 @@
     "contactPhone": "336-715-3566",
     "contactEmail": "",
     "contactSource": "Reference spreadsheet (reviewed 2026-01-01)",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -1324,7 +1114,7 @@
     "contactPhone": "336-715-3566",
     "contactEmail": "",
     "contactSource": "Builder/community website or GBA directory",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -1340,7 +1130,7 @@
     "contactPhone": "336-715-3566",
     "contactEmail": "",
     "contactSource": "Builder/community website (checked 2026-11-17)",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -1356,7 +1146,7 @@
     "contactPhone": "336-715-3566",
     "contactEmail": "",
     "contactSource": "Builder/community website (checked 2026-11-17)",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -1373,7 +1163,7 @@
     "contactPhone": "336-715-3566",
     "contactEmail": "",
     "contactSource": "Reference spreadsheet (reviewed 2026-01-01)",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -1389,7 +1179,7 @@
     "contactPhone": "336-715-3566",
     "contactEmail": "",
     "contactSource": "Builder/community website (checked 2026-11-17)",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -1406,7 +1196,7 @@
     "contactPhone": "336-715-3566",
     "contactEmail": "",
     "contactSource": "Builder/community website (checked 2026-11-17)",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -1423,7 +1213,7 @@
     "contactPhone": "336-715-3566",
     "contactEmail": "",
     "contactSource": "Builder/community website (checked 2026-11-17)",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -1440,7 +1230,7 @@
     "contactPhone": "336-715-3566",
     "contactEmail": "",
     "contactSource": "Builder/community website (checked 2026-11-17)",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -1456,7 +1246,7 @@
     "priceRange": "Pricing from the high $400s",
     "priceRangeChecked": "2026-11-17",
     "priceRangeSource": "Builder/community website (checked 2026-11-17)",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -1473,7 +1263,7 @@
     "priceRange": "Not posted; contact builder for current pricing",
     "priceRangeChecked": "",
     "priceRangeSource": "No price range found on available listings",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -1490,7 +1280,7 @@
     "contactPhone": "336-715-3566",
     "contactEmail": "",
     "contactSource": "Builder/community website (checked 2026-11-17)",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -1651,7 +1441,7 @@
     "contactPhone": "336-500-1638",
     "contactEmail": "JCMoore@gokeystone.com",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $230,990",
+    "priceRange": "Price Range$230,990 - $249,999",
     "priceRangeChecked": "2026-11-18",
     "priceRangeSource": "Automatically checked builder/community page",
     "priceRangeSourceUrl": "https://gokeystone.com/new-home-communities/hudson-way/"
@@ -1859,9 +1649,9 @@
     "contactPhone": "(704) 420-5125",
     "contactEmail": "",
     "contactSource": "Greensboro Builders Association directory",
-    "priceRange": "From $800,000",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page",
+    "priceRangeSource": "Current price not clearly posted; contact builder",
     "priceRangeSourceUrl": "https://www.lennar.com/north-carolina/winston-salem"
   },
   {
@@ -2026,9 +1816,9 @@
     "contactPhone": "336-291-8592",
     "contactEmail": "sales@novatriad.com",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $600,000",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page",
+    "priceRangeSource": "Current price not clearly posted; contact builder",
     "priceRangeSourceUrl": "https://www.novatriad.com/greyoaks"
   },
   {
@@ -2052,9 +1842,9 @@
     "town": "Clemmons",
     "zipCode": "27012",
     "url": "https://www.novatriad.com/salem-brooke",
-    "priceRange": "From $300,000",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page",
+    "priceRangeSource": "Current price not clearly posted; contact builder",
     "contactPhone": "336-291-8592",
     "contactEmail": "sales@novatriad.com",
     "contactSource": "Automatically checked builder/community page",
@@ -2127,9 +1917,9 @@
     "town": "Greensboro",
     "url": "https://www.pulte.com/homes/north-carolina/greensboro/greensboro/flemingfield-211360",
     "zipCode": "27405",
-    "priceRange": "From $249,990",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page",
+    "priceRangeSource": "Current price not clearly posted; contact builder",
     "contactPhone": "(336) 203-8877",
     "contactEmail": "",
     "contactSource": "Automatically checked builder/community page",
@@ -2145,9 +1935,9 @@
     "contactPhone": "(336) 203-9200",
     "contactEmail": "",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $444,990",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page",
+    "priceRangeSource": "Current price not clearly posted; contact builder",
     "priceRangeSourceUrl": "https://www.pulte.com/homes/north-carolina/greensboro/greensboro/lewiston-meadows-211686"
   },
   {
@@ -2175,9 +1965,9 @@
     "contactPhone": "(336) 962-2700",
     "contactEmail": "",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $65,520",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page",
+    "priceRangeSource": "Current price not clearly posted; contact builder",
     "priceRangeSourceUrl": "https://www.pulte.com/homes/north-carolina/greensboro/greensboro/sedgefield-green-211674"
   },
   {
@@ -2222,25 +2012,10 @@
     "contactPhone": "3364514921",
     "contactEmail": "",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $570,000",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page",
-    "priceRangeSourceUrl": "https://smithmarketinghomes.com/neighborhoods/treeline-trails"
-  },
-  {
-    "key": "Ray Bullins Construction Co., Inc.|Available Homes and Homesites",
-    "builderName": "Ray Bullins Construction Co., Inc.",
-    "communityName": "Available Homes and Homesites",
-    "town": "Kernersville",
-    "url": "https://www.raybullinsconstruction.com/AvailableProperties",
-    "zipCode": "27284",
     "priceRange": "",
     "priceRangeChecked": "2026-11-18",
     "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.raybullinsconstruction.com/AvailableProperties",
-    "contactPhone": "(336) 345 3263",
-    "contactEmail": "ray@raybullinsconstruction.com",
-    "contactSource": "Automatically checked builder/community page"
+    "priceRangeSourceUrl": "https://smithmarketinghomes.com/neighborhoods/treeline-trails"
   },
   {
     "key": "Royal Homes of North Carolina, LLC|Dillon Ridge",
@@ -2271,7 +2046,7 @@
     "contactEmail": "kim.rhnc@gmail.com",
     "contactSource": "Reference spreadsheet (reviewed 2026-01-01)",
     "priceRangeSourceUrl": "https://www.royalhomesofnc.com/new-homes/north-carolina/forsyth-county",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -2288,7 +2063,7 @@
     "priceRangeChecked": "2026-11-18",
     "priceRangeSource": "Royal Homes of North Carolina, LLC official community listing (verified 2026-11-18)",
     "priceRangeSourceUrl": "https://www.royalhomesofnc.com/new-homes/north-carolina/forsyth-county",
-    "priceFetchFailures": 4,
+    "priceFetchFailures": 5,
     "lastPriceFetchFailure": "2026-11-18"
   },
   {
@@ -2362,9 +2137,9 @@
     "contactPhone": "336.816.3699",
     "contactEmail": "",
     "contactSource": "Automatically checked builder/community page",
-    "priceRange": "From $606,202",
+    "priceRange": "",
     "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Automatically checked builder/community page",
+    "priceRangeSource": "Current price not clearly posted; contact builder",
     "priceRangeSourceUrl": "https://www.isenhourhomes.com/find-your-home/north-carolina/triad/winston-salem/forest-park-at-meadowlands-"
   },
   {
@@ -2381,20 +2156,5 @@
     "priceRangeChecked": "2026-11-18",
     "priceRangeSource": "Current price not clearly posted; contact builder",
     "priceRangeSourceUrl": "https://www.thirdgenerationhomes.com/currentlistings"
-  },
-  {
-    "key": "Walraven Signature Homes, LLC|HOMES + LOTS FOR SALE",
-    "builderName": "Walraven Signature Homes, LLC",
-    "communityName": "HOMES + LOTS FOR SALE",
-    "town": "Oak Ridge",
-    "url": "https://www.walravensignaturehomes.com/Homes_For_Sale.php",
-    "zipCode": "27310",
-    "priceRange": "",
-    "priceRangeChecked": "2026-11-18",
-    "priceRangeSource": "Current price not clearly posted; contact builder",
-    "priceRangeSourceUrl": "https://www.walravensignaturehomes.com/Homes_For_Sale.php",
-    "contactPhone": "3364428657",
-    "contactEmail": "",
-    "contactSource": "Automatically checked builder/community page"
   }
 ]
