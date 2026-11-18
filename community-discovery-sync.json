@@ -1,9 +1,10 @@
 {
-  "lastCheckedAt": "2026-11-18T20:59:32.736Z",
+  "lastCheckedAt": "2026-11-18T21:12:43.774Z",
   "lastCheckedEasternDate": "2026-11-18",
   "status": "partial",
   "incompleteReasons": [
-    "2 builder homepages were unavailable."
+    "1 builder discovery pages were unavailable.",
+    "3 builder homepages were unavailable."
   ],
   "refreshScope": "builder-discovery-batch",
   "discoveryBatch": 4,
@@ -12,13 +13,13 @@
   "knownCommunitiesChecked": 0,
   "communityCheckCoverage": 0,
   "builderSitesTotal": 20,
-  "builderSitesChecked": 18,
-  "builderSiteCoverage": 0.9,
-  "discoveryPagesTotal": 84,
-  "discoveryPagesChecked": 84,
-  "discoveryPagesUnavailable": 0,
-  "discoveryPagesFound": 92,
-  "discoveryPagesSelected": 92,
+  "builderSitesChecked": 17,
+  "builderSiteCoverage": 0.85,
+  "discoveryPagesTotal": 96,
+  "discoveryPagesChecked": 95,
+  "discoveryPagesUnavailable": 1,
+  "discoveryPagesFound": 100,
+  "discoveryPagesSelected": 100,
   "discoveryPagesOmitted": 0,
   "builderIndexPagesTotal": 2,
   "builderIndexPagesChecked": 2,
@@ -26,6 +27,6 @@
   "communityPagesUnavailable": 0,
   "sharedPageRecordsUnparsed": 0,
   "pricesChanged": 0,
-  "communitiesAdded": 1,
+  "communitiesAdded": 0,
   "communitiesRemoved": 0
 }
