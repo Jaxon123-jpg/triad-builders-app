@@ -13,6 +13,8 @@ const MAX_DISCOVERY_PAGES_PER_SITE = 50;
 const CONCURRENCY = 5;
 const MIN_REQUEST_GAP_MS = 500;
 const MAX_FETCH_ATTEMPTS = 3;
+const MAX_CACHED_RESPONSE_CHARS = 12_000_000;
+const MAX_CACHED_RESPONSES = 40;
 const REMOVED_ZIPS = new Set(['27537', '27021', '27028', '27299', '27205']);
 const DISCOVERY_PATH = /community|communities|neighbou?rhood|new[-_/ ]homes?|new[-_/ ]construction|move[-_/ ]in[-_/ ]ready|available[-_/ ]homes?|homes[-_/ ]for[-_/ ]sale|find[-_/ ]a[-_/ ]home|floor[-_/ ]plans?|our[-_/ ]homes|home[-_/ ]search|locations?/i;
 const COMMUNITY_SIGNAL = /new homes?|new construction|now selling|coming soon|move[- ]in ready|floor plans?|homes? available|available homes?|quick move[- ]in/i;
@@ -43,6 +45,7 @@ const BUILDER_INDEX_URLS = {
 };
 
 const requestCache = new Map();
+let cachedResponseChars = 0;
 const hostQueues = new Map();
 const lastRequestAt = new Map();
 
@@ -61,7 +64,7 @@ function wait(ms) {
 }
 
 async function fetchText(url, timeoutMs = 12000) {
-  if (requestCache.has(url)) return requestCache.get(url);
+  if (requestCache.has(url)) return requestCache.get(url).promise;
   const task = (async () => {
     const parsed = new URL(url);
     const previous = hostQueues.get(parsed.host) || Promise.resolve();
@@ -101,7 +104,23 @@ async function fetchText(url, timeoutMs = 12000) {
       release();
     }
   })();
-  requestCache.set(url, task);
+  const cacheEntry = { promise: task, size: 0, complete: false };
+  requestCache.set(url, cacheEntry);
+  task.then(result => {
+    if (requestCache.get(url) !== cacheEntry) return;
+    cacheEntry.complete = true;
+    cacheEntry.size = result.text.length;
+    cachedResponseChars += cacheEntry.size;
+    while (cachedResponseChars > MAX_CACHED_RESPONSE_CHARS || requestCache.size > MAX_CACHED_RESPONSES) {
+      const oldestCompleted = [...requestCache].find(([, entry]) => entry.complete);
+      if (!oldestCompleted) break;
+      const [oldestUrl, oldestEntry] = oldestCompleted;
+      requestCache.delete(oldestUrl);
+      cachedResponseChars -= oldestEntry.size;
+    }
+  }, () => {
+    if (requestCache.get(url) === cacheEntry) requestCache.delete(url);
+  });
   return task;
 }
 
