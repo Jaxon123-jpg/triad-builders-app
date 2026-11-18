@@ -1,10 +1,9 @@
 {
-  "lastCheckedAt": "2026-11-18T21:12:43.774Z",
+  "lastCheckedAt": "2026-11-18T21:22:21.401Z",
   "lastCheckedEasternDate": "2026-11-18",
   "status": "partial",
   "incompleteReasons": [
-    "1 builder discovery pages were unavailable.",
-    "3 builder homepages were unavailable."
+    "2 builder homepages were unavailable."
   ],
   "refreshScope": "builder-discovery-batch",
   "discoveryBatch": 4,
@@ -13,13 +12,13 @@
   "knownCommunitiesChecked": 0,
   "communityCheckCoverage": 0,
   "builderSitesTotal": 20,
-  "builderSitesChecked": 17,
-  "builderSiteCoverage": 0.85,
-  "discoveryPagesTotal": 96,
-  "discoveryPagesChecked": 95,
-  "discoveryPagesUnavailable": 1,
-  "discoveryPagesFound": 100,
-  "discoveryPagesSelected": 100,
+  "builderSitesChecked": 18,
+  "builderSiteCoverage": 0.9,
+  "discoveryPagesTotal": 84,
+  "discoveryPagesChecked": 84,
+  "discoveryPagesUnavailable": 0,
+  "discoveryPagesFound": 92,
+  "discoveryPagesSelected": 92,
   "discoveryPagesOmitted": 0,
   "builderIndexPagesTotal": 2,
   "builderIndexPagesChecked": 2,
