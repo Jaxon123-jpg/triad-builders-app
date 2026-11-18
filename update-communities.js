@@ -13,8 +13,6 @@ const MAX_DISCOVERY_PAGES_PER_SITE = 50;
 const CONCURRENCY = 5;
 const MIN_REQUEST_GAP_MS = 500;
 const MAX_FETCH_ATTEMPTS = 3;
-const MAX_CACHED_RESPONSE_CHARS = 12_000_000;
-const MAX_CACHED_RESPONSES = 40;
 const REMOVED_ZIPS = new Set(['27537', '27021', '27028', '27299', '27205']);
 const DISCOVERY_PATH = /community|communities|neighbou?rhood|new[-_/ ]homes?|new[-_/ ]construction|move[-_/ ]in[-_/ ]ready|available[-_/ ]homes?|homes[-_/ ]for[-_/ ]sale|find[-_/ ]a[-_/ ]home|floor[-_/ ]plans?|our[-_/ ]homes|home[-_/ ]search|locations?/i;
 const COMMUNITY_SIGNAL = /new homes?|new construction|now selling|coming soon|move[- ]in ready|floor plans?|homes? available|available homes?|quick move[- ]in/i;
@@ -45,7 +43,6 @@ const BUILDER_INDEX_URLS = {
 };
 
 const requestCache = new Map();
-let cachedResponseChars = 0;
 const hostQueues = new Map();
 const lastRequestAt = new Map();
 
@@ -64,7 +61,7 @@ function wait(ms) {
 }
 
 async function fetchText(url, timeoutMs = 12000) {
-  if (requestCache.has(url)) return requestCache.get(url).promise;
+  if (requestCache.has(url)) return requestCache.get(url);
   const task = (async () => {
     const parsed = new URL(url);
     const previous = hostQueues.get(parsed.host) || Promise.resolve();
@@ -104,22 +101,12 @@ async function fetchText(url, timeoutMs = 12000) {
       release();
     }
   })();
-  const cacheEntry = { promise: task, size: 0, complete: false };
-  requestCache.set(url, cacheEntry);
-  task.then(result => {
-    if (requestCache.get(url) !== cacheEntry) return;
-    cacheEntry.complete = true;
-    cacheEntry.size = result.text.length;
-    cachedResponseChars += cacheEntry.size;
-    while (cachedResponseChars > MAX_CACHED_RESPONSE_CHARS || requestCache.size > MAX_CACHED_RESPONSES) {
-      const oldestCompleted = [...requestCache].find(([, entry]) => entry.complete);
-      if (!oldestCompleted) break;
-      const [oldestUrl, oldestEntry] = oldestCompleted;
-      requestCache.delete(oldestUrl);
-      cachedResponseChars -= oldestEntry.size;
-    }
+  requestCache.set(url, task);
+  // Coalesce concurrent requests, but do not retain each full HTML response for the whole run.
+  task.then(() => {
+    if (requestCache.get(url) === task) requestCache.delete(url);
   }, () => {
-    if (requestCache.get(url) === cacheEntry) requestCache.delete(url);
+    if (requestCache.get(url) === task) requestCache.delete(url);
   });
   return task;
 }
@@ -259,9 +246,15 @@ function priceFromPage($, pageText, expectedCommunityName = '') {
 function priceFromText(value, includeRounded) {
   const text = clean(value);
   const exactAmount = String.raw`\$\s?\d{1,3}(?:,\d{3})+(?:\.\d{2})?`;
-  const exactStartingPrice = new RegExp(String.raw`(?:start(?:ing)?\s+(?:at|from|in)|priced\s+(?:from|at|in)|prices?\s+(?:start(?:ing)?\s+at|from)|homes?\s+(?:from|in|start(?:ing)?\s+(?:at|from|in))|from)\s+(?:the\s+)?(${exactAmount})`, 'i');
-  const exactMatch = text.match(exactStartingPrice);
-  if (exactMatch) return clean(exactMatch[0]).replace(/\s+/g, ' ');
+  const exactStartingPrice = new RegExp(String.raw`(?:start(?:ing)?\s+(?:at|from|in)|priced\s+(?:from|at|in)|prices?\s+(?:start(?:ing)?\s+at|from)|homes?\s+(?:from|in|start(?:ing)?\s+(?:at|from|in))|from)\s+(?:the\s+)?(${exactAmount})`, 'ig');
+  for (const exactMatch of text.matchAll(exactStartingPrice)) {
+    const amount = Number(exactMatch[1].replace(/[$,\s]/g, ''));
+    const after = text.slice(exactMatch.index + exactMatch[0].length, exactMatch.index + exactMatch[0].length + 30);
+    const context = text.slice(Math.max(0, exactMatch.index - 45), exactMatch.index + exactMatch[0].length + 30);
+    if (amount < 50000 || /(?:\/\s*(?:mo(?:nth)?|wk|week)|per\s+month|monthly)\b/i.test(after)) continue;
+    if (/(?:save|savings|incentive|discount|closing\s+costs?|credit|rebate)\b/i.test(context)) continue;
+    return clean(exactMatch[0]).replace(/\s+/g, ' ');
+  }
   if (!includeRounded) return '';
 
   const availableHomePrices = inventoryStartingPrice(text);
@@ -657,7 +650,11 @@ async function discoverBuilderPages(builders, communities, zipCoordinates, cover
   const indexResults = await mapWithConcurrency(configuredIndexes, CONCURRENCY, async index => {
     const page = await fetchPage(index.url);
     builderIndexStatus.set(`${index.builderName}|${index.url}`, Boolean(page.ok && page.$));
-    return { ...index, page };
+    return {
+      ...index,
+      pageUrl: page.url,
+      links: page.$ ? extractCommunityCardLinks(page.$, page.url) : []
+    };
   });
   const siteCandidates = await mapWithConcurrency([...siteGroups.values()], CONCURRENCY, async site => {
     const homepage = await fetchPage(site.url);
@@ -696,14 +693,13 @@ async function discoverBuilderPages(builders, communities, zipCoordinates, cover
   // Seed official regional listing pages by their named builder, including card links whose URLs
   // do not contain words such as "community" (common on builder sites).
   for (const index of indexResults) {
-    if (!index.page.$) continue;
-    const linked = extractCommunityCardLinks(index.page.$, index.page.url);
-    const direct = { url: index.page.url, text: index.builderName, score: 100 };
-    const selected = [direct, ...linked].slice(0, MAX_DISCOVERY_PAGES_PER_SITE);
+    if (!builderIndexStatus.get(`${index.builderName}|${index.url}`)) continue;
+    const direct = { url: index.pageUrl, text: index.builderName, score: 100 };
+    const selected = [direct, ...index.links].slice(0, MAX_DISCOVERY_PAGES_PER_SITE);
     discoveryPagesFound += selected.length;
     discoveryPagesSelected += selected.length;
     const builder = builders.find(item => item.builderName === index.builderName);
-    for (const candidate of selected) candidates.push({ ...candidate, builderName: index.builderName, builderWebsite: builder?.website || index.page.url, builderSpecificIndex: true });
+    for (const candidate of selected) candidates.push({ ...candidate, builderName: index.builderName, builderWebsite: builder?.website || index.pageUrl, builderSpecificIndex: true });
   }
 
   let added = 0;
