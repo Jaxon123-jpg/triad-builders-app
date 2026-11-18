@@ -9,15 +9,38 @@ const ZIP_FILE = path.join(ROOT, 'zip-coordinates.json');
 const ARCHIVE_FILE = path.join(ROOT, 'communities-archive.json');
 const SYNC_FILE = path.join(ROOT, 'community-sync.json');
 const USER_AGENT = 'NewConstructionSearchDatabase/1.0 (daily community availability and price check)';
-const MAX_DISCOVERY_PAGES_PER_SITE = 8;
+const MAX_DISCOVERY_PAGES_PER_SITE = 50;
 const CONCURRENCY = 5;
 const MIN_REQUEST_GAP_MS = 500;
+const MAX_FETCH_ATTEMPTS = 3;
 const REMOVED_ZIPS = new Set(['27537', '27021', '27028', '27299', '27205']);
 const DISCOVERY_PATH = /community|communities|neighbou?rhood|new[-_/ ]homes?|new[-_/ ]construction|move[-_/ ]in[-_/ ]ready|available[-_/ ]homes?|homes[-_/ ]for[-_/ ]sale|find[-_/ ]a[-_/ ]home|floor[-_/ ]plans?|our[-_/ ]homes|home[-_/ ]search|locations?/i;
 const COMMUNITY_SIGNAL = /new homes?|new construction|now selling|coming soon|move[- ]in ready|floor plans?|homes? available|available homes?|quick move[- ]in/i;
 const SOLD_OUT_SIGNAL = /sold\s*out|no\s+(?:new\s+)?homes?\s+(?:are\s+)?(?:available|remaining)|all\s+homes?\s+(?:are\s+)?sold|community\s+(?:is\s+)?closed|final\s+home\s+sold/i;
 const MISSING_PAGE_SIGNAL = /page not found|404\s+(?:error|not found)|we (?:could not|can't) find (?:this|the) page|this community (?:page )?could not be found|this page is no longer available/i;
 const GENERIC_TITLES = /^(?:home|homes|new homes?|new home communities|communities|neighborhoods|locations|available homes?|find a home|home page|welcome)$/i;
+
+// Regional builder landing pages provide stronger discovery coverage than a homepage alone.
+const BUILDER_INDEX_URLS = {
+  'D.R. Horton': ['https://www.drhorton.com/north-carolina/greensboro-winston-salem'],
+  'Eastwood Homes': ['https://www.eastwoodhomes.com/division/triad'],
+  'Mungo Homes': ['https://www.mungo.com/communities/the-triad/high-'],
+  'Arden Group, LLC dba Arden Homes': ['https://www.ardenhomes.com/new-homes'],
+  'Garman Homes, LLC': ['https://garmanhomes.com/new-homes/nc'],
+  'Keystone Homes': ['https://gokeystone.com/our-communities/'],
+  'PulteGroup': ['https://www.pulte.com/homes/north-carolina/greensboro'],
+  'Lennar Homes': [
+    'https://www.lennar.com/new-homes/north-carolina/winston-salem?tab=1',
+    'https://www.lennar.com/find-a-home?market=WSN&state=NC&tab=1'
+  ],
+  'Starlight Homes of North Carolina': ['https://www.starlighthomes.com/greensboro'],
+  'Nova Triad Homes': ['https://www.novatriad.com/communities'],
+  'Meritage Homes – Raleigh Division': ['https://www.meritagehomes.com/state/nc/raleigh'],
+  'Royal Homes of North Carolina, LLC': [
+    'https://www.royalhomesofnc.com/new-homes/north-carolina/forsyth-county',
+    'https://www.royalhomesofnc.com/new-homes/north-carolina/guilford-county'
+  ]
+};
 
 const requestCache = new Map();
 const hostQueues = new Map();
@@ -47,22 +70,33 @@ async function fetchText(url, timeoutMs = 12000) {
     hostQueues.set(parsed.host, previous.catch(() => {}).then(() => turn));
     await previous.catch(() => {});
     try {
-      const remaining = MIN_REQUEST_GAP_MS - (Date.now() - (lastRequestAt.get(parsed.host) || 0));
-      if (remaining > 0) await wait(remaining);
-      lastRequestAt.set(parsed.host, Date.now());
-      const response = await fetch(url, {
-        headers: { 'user-agent': USER_AGENT, accept: 'text/html,application/xhtml+xml,application/xml,text/xml,*/*;q=0.8' },
-        redirect: 'follow',
-        signal: AbortSignal.timeout(timeoutMs)
-      });
-      return {
-        ok: response.ok,
-        status: response.status,
-        url: response.url,
-        text: await response.text()
-      };
-    } catch (error) {
-      return { ok: false, status: 0, url, text: '', error: error.message };
+      let lastFailure;
+      for (let attempt = 1; attempt <= MAX_FETCH_ATTEMPTS; attempt++) {
+        const remaining = MIN_REQUEST_GAP_MS - (Date.now() - (lastRequestAt.get(parsed.host) || 0));
+        if (remaining > 0) await wait(remaining);
+        lastRequestAt.set(parsed.host, Date.now());
+        try {
+          const response = await fetch(url, {
+            headers: { 'user-agent': USER_AGENT, accept: 'text/html,application/xhtml+xml,application/xml,text/xml,*/*;q=0.8' },
+            redirect: 'follow',
+            signal: AbortSignal.timeout(timeoutMs)
+          });
+          const result = {
+            ok: response.ok,
+            status: response.status,
+            url: response.url,
+            text: await response.text()
+          };
+          const retryableStatus = response.status === 408 || response.status === 429 || response.status >= 500;
+          if (!retryableStatus || attempt === MAX_FETCH_ATTEMPTS) return result;
+          lastFailure = { ...result, error: `Retryable HTTP ${response.status}` };
+        } catch (error) {
+          lastFailure = { ok: false, status: 0, url, text: '', error: error.message };
+          if (attempt === MAX_FETCH_ATTEMPTS) return lastFailure;
+        }
+        await wait(500 * (2 ** (attempt - 1)));
+      }
+      return lastFailure || { ok: false, status: 0, url, text: '', error: 'Request failed' };
     } finally {
       release();
     }
@@ -158,28 +192,44 @@ function extractCommunityAddress($, schemaEntities, knownZip, townByZip) {
   return knownZip ? { zipCode: knownZip, town: '', name: '' } : null;
 }
 
-function priceFromPage($, pageText) {
+function communityPageText($, fallbackText) {
+  // Keep related-community cards from supplying a different home's price or status.
+  const main = $('main').first();
+  const content = main.length ? main.clone() : $('body').clone();
+  content.find('script, style, noscript, nav, footer, header, svg').remove();
+  const text = clean(content.text()) || clean(fallbackText);
+  return text.split(/\b(?:nearby communities|communities nearby|related communities)\b/i)[0];
+}
+
+function priceFromPage($, pageText, expectedCommunityName = '') {
   const text = clean(pageText);
   const exactTextPrice = priceFromText(text, false);
   if (exactTextPrice) return exactTextPrice;
+  const expectedName = clean(expectedCommunityName).toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
 
   for (const script of $('script[type="application/ld+json"]').toArray()) {
     try {
-      const stack = [JSON.parse($(script).contents().text())];
+      const stack = [{ value: JSON.parse($(script).contents().text()), inCommunityScope: !expectedName }];
       while (stack.length) {
-        const value = stack.pop();
-        if (Array.isArray(value)) { stack.push(...value); continue; }
+        const { value, inCommunityScope } = stack.pop();
+        if (Array.isArray(value)) {
+          stack.push(...value.map(item => ({ value: item, inCommunityScope })));
+          continue;
+        }
         if (!value || typeof value !== 'object') continue;
+        const schemaName = clean(value.name || value.headline).toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
+        const matchesCommunity = inCommunityScope || !expectedName || schemaName.includes(expectedName);
         const offers = value.offers;
         const offerList = Array.isArray(offers) ? offers : [offers];
-        const prices = offerList.flatMap(offer => offer && typeof offer === 'object'
+        const prices = matchesCommunity ? offerList.flatMap(offer => offer && typeof offer === 'object'
           ? [offer.lowPrice, offer.highPrice, offer.price].map(Number).filter(price => Number.isFinite(price) && price > 10000)
-          : []);
+          : []) : [];
         if (prices.length) {
           const low = Math.min(...prices).toLocaleString('en-US');
           return `From $${low}`;
         }
-        stack.push(...Object.values(value).filter(item => item && typeof item === 'object'));
+        stack.push(...Object.values(value).filter(item => item && typeof item === 'object')
+          .map(item => ({ value: item, inCommunityScope: matchesCommunity })));
       }
     } catch {}
   }
@@ -238,6 +288,29 @@ function extractLinks($, pageUrl, sameHostOnly = true) {
     const text = clean($(anchor).text());
     const pathAndText = `${new URL(href).pathname} ${text}`;
     if (DISCOVERY_PATH.test(pathAndText)) links.set(href, { url: href, text, score: scoreUrl(href, text) });
+  });
+  return [...links.values()].sort((a, b) => b.score - a.score);
+}
+
+function extractCommunityCardLinks($, pageUrl) {
+  const links = new Map(extractLinks($, pageUrl, false).map(link => [link.url, link]));
+  $('a[href]').each((_, anchor) => {
+    const href = absoluteUrl($(anchor).attr('href'), pageUrl);
+    if (!href || /\.(?:jpg|jpeg|png|gif|svg|webp|pdf|zip|docx?)(?:$|\?)/i.test(href)) return;
+    const anchorText = clean($(anchor).text());
+    let cardText = anchorText;
+    for (const parent of $(anchor).parents().toArray().slice(0, 6)) {
+      const text = clean($(parent).text());
+      if (text.length > 40 && text.length <= 1400 && text.length > cardText.length) cardText = text;
+      if (text.length > 1400) break;
+    }
+    const context = `${anchorText} ${cardText}`;
+    const hasLocalSignal = /\b(?:greensboro|winston[- ]salem|high point|kernersville|guilford|forsyth|triad|north carolina|\d{5})\b/i.test(context);
+    const hasCommunitySignal = /\b(?:community|communities|homes?|now selling|coming soon|new construction|move[- ]in ready|starting at|from \$)\b/i.test(context);
+    if (!hasCommunitySignal || (!hasLocalSignal && !DISCOVERY_PATH.test(href))) return;
+    const score = scoreUrl(href, context) + (hasLocalSignal ? 4 : 0) + (hasCommunitySignal ? 2 : 0);
+    const previous = links.get(href);
+    if (!previous || score > previous.score) links.set(href, { url: href, text: anchorText, score });
   });
   return [...links.values()].sort((a, b) => b.score - a.score);
 }
@@ -472,7 +545,9 @@ async function updateKnownCommunities(communities, archive, zipCoordinates, chec
     }
 
     checked++;
-    const specificText = sharedPage ? communitySpecificText(result.$, community.communityName, result.pageText) : result.pageText;
+    const specificText = sharedPage
+      ? communitySpecificText(result.$, community.communityName, result.pageText)
+      : communityPageText(result.$, result.pageText);
     if (sharedPage && !specificText) {
       sharedUnparsed++;
       community.priceFetchFailures = (community.priceFetchFailures || 0) + 1;
@@ -501,6 +576,12 @@ async function updateKnownCommunities(communities, archive, zipCoordinates, chec
     delete community.lastUnavailableDate;
     delete community.priceFetchFailures;
     delete community.lastPriceFetchFailure;
+    const contact = extractContact(result.$);
+    if (contact.phone || contact.email) {
+      if (contact.phone) community.contactPhone = contact.phone;
+      if (contact.email) community.contactEmail = contact.email;
+      community.contactSource = 'Automatically checked builder/community page';
+    }
     const soldOut = communitySoldOut(result.$, result.pageText, community.communityName, sharedPage);
     if (soldOut) {
       archive.push({ ...community, removedDate: checkedDate, removalReason: 'Builder/community page indicates the community is sold out or closed' });
@@ -509,7 +590,9 @@ async function updateKnownCommunities(communities, archive, zipCoordinates, chec
       return;
     }
 
-    const nextPrice = sharedPage ? priceFromText(specificText, true) : priceFromPage(result.$, result.pageText);
+    const nextPrice = sharedPage
+      ? priceFromText(specificText, true)
+      : priceFromPage(result.$, specificText, community.communityName);
     if (nextPrice) {
       const priceChanged = nextPrice !== community.priceRange;
       if (priceChanged) pricesChanged++;
@@ -549,6 +632,14 @@ async function discoverBuilderPages(builders, communities, zipCoordinates, cover
   }
 
   let sitesChecked = 0;
+  const configuredIndexes = [...siteGroups.values()].flatMap(site => site.builders.flatMap(builder =>
+    (BUILDER_INDEX_URLS[builder.builderName] || []).map(url => ({ url, builderName: builder.builderName }))));
+  const builderIndexStatus = new Map();
+  const indexResults = await mapWithConcurrency(configuredIndexes, CONCURRENCY, async index => {
+    const page = await fetchPage(index.url);
+    builderIndexStatus.set(`${index.builderName}|${index.url}`, Boolean(page.ok && page.$));
+    return { ...index, page };
+  });
   const siteCandidates = await mapWithConcurrency([...siteGroups.values()], CONCURRENCY, async site => {
     const homepage = await fetchPage(site.url);
     if (homepage.$) sitesChecked++;
@@ -565,25 +656,50 @@ async function discoverBuilderPages(builders, communities, zipCoordinates, cover
       if (page.$) childLinks.push(...extractLinks(page.$, page.url));
     }
     for (const candidate of childLinks) if (!combined.has(candidate.url)) combined.set(candidate.url, candidate);
-    return { site, urls: [...combined.values()].sort((a, b) => b.score - a.score).slice(0, MAX_DISCOVERY_PAGES_PER_SITE) };
+    const allCandidates = [...combined.values()].sort((a, b) => b.score - a.score);
+    return {
+      site,
+      urls: allCandidates.slice(0, MAX_DISCOVERY_PAGES_PER_SITE),
+      discoveryPagesFound: allCandidates.length
+    };
   });
 
   const candidates = [];
-  for (const { site, urls } of siteCandidates) {
+  let discoveryPagesFound = 0;
+  let discoveryPagesSelected = 0;
+  for (const { site, urls, discoveryPagesFound: found } of siteCandidates) {
+    discoveryPagesFound += found;
+    discoveryPagesSelected += urls.length;
     for (const builder of site.builders) {
       for (const candidate of urls) candidates.push({ ...candidate, builderName: builder.builderName, builderWebsite: builder.website });
     }
   }
+  // Seed official regional listing pages by their named builder, including card links whose URLs
+  // do not contain words such as "community" (common on builder sites).
+  for (const index of indexResults) {
+    if (!index.page.$) continue;
+    const linked = extractCommunityCardLinks(index.page.$, index.page.url);
+    const direct = { url: index.page.url, text: index.builderName, score: 100 };
+    const selected = [direct, ...linked].slice(0, MAX_DISCOVERY_PAGES_PER_SITE);
+    discoveryPagesFound += selected.length;
+    discoveryPagesSelected += selected.length;
+    const builder = builders.find(item => item.builderName === index.builderName);
+    for (const candidate of selected) candidates.push({ ...candidate, builderName: index.builderName, builderWebsite: builder?.website || index.page.url, builderSpecificIndex: true });
+  }
 
   let added = 0;
+  const discoveryPageStatus = new Map();
   const seenCandidateKeys = new Set();
   await mapWithConcurrency(candidates, CONCURRENCY, async candidate => {
     const candidateKey = `${candidate.builderName.toLowerCase()}|${candidate.url.toLowerCase()}`;
     if (seenCandidateKeys.has(candidateKey)) return;
     seenCandidateKeys.add(candidateKey);
     const result = await fetchPage(candidate.url);
+    if (!discoveryPageStatus.has(candidate.url)) {
+      discoveryPageStatus.set(candidate.url, Boolean(result.ok && result.$));
+    }
     if (!result.ok || !result.$) return;
-    if (siteBuilderCount(candidate.builderWebsite, siteGroups) > 1 &&
+    if (!candidate.builderSpecificIndex && siteBuilderCount(candidate.builderWebsite, siteGroups) > 1 &&
         !result.pageText.toLowerCase().includes(candidate.builderName.toLowerCase())) return;
 
     const schemaEntities = getSchemaEntities(result.$);
@@ -599,7 +715,7 @@ async function discoverBuilderPages(builders, communities, zipCoordinates, cover
     if (existingKeys.has(uniqueKey)) return;
 
     const contact = extractContact(result.$);
-    const priceRange = priceFromPage(result.$, result.pageText);
+    const priceRange = priceFromPage(result.$, result.pageText, name);
     const record = {
       key: `${candidate.builderName}|${name}`,
       builderName: candidate.builderName,
@@ -620,7 +736,21 @@ async function discoverBuilderPages(builders, communities, zipCoordinates, cover
     added++;
     console.log(`Added new community: ${candidate.builderName} — ${name} (${address.zipCode})`);
   });
-  return { added, sitesChecked };
+  const discoveryPagesChecked = [...discoveryPageStatus.values()].filter(Boolean).length;
+  return {
+    added,
+    sitesChecked,
+    sitesTotal: siteGroups.size,
+    discoveryPagesFound,
+    discoveryPagesSelected,
+    discoveryPagesOmitted: discoveryPagesFound - discoveryPagesSelected,
+    discoveryPagesTotal: discoveryPageStatus.size,
+    discoveryPagesChecked,
+    discoveryPagesUnavailable: discoveryPageStatus.size - discoveryPagesChecked,
+    builderIndexPagesTotal: builderIndexStatus.size,
+    builderIndexPagesChecked: [...builderIndexStatus.values()].filter(Boolean).length,
+    builderIndexPagesUnavailable: [...builderIndexStatus.values()].filter(ok => !ok).length
+  };
 }
 
 function siteBuilderCount(website, siteGroups) {
@@ -656,11 +786,44 @@ async function main() {
   const sorted = result.communities.sort((a, b) =>
     a.builderName.localeCompare(b.builderName) || a.communityName.localeCompare(b.communityName));
   const uniqueArchive = [...new Map(archive.map(item => [`${item.key}|${item.removedDate}`, item])).values()];
+  const incompleteReasons = [];
+  if (result.checked < communities.length) incompleteReasons.push('Some existing community pages were not checked successfully.');
+  if (result.unavailable > 0) incompleteReasons.push(`${result.unavailable} community pages were unavailable.`);
+  if (result.sharedUnparsed > 0) incompleteReasons.push(`${result.sharedUnparsed} shared community records could not be isolated.`);
+  if (discovery.discoveryPagesUnavailable > 0) {
+    incompleteReasons.push(`${discovery.discoveryPagesUnavailable} builder discovery pages were unavailable.`);
+  }
+  if (discovery.builderIndexPagesUnavailable > 0) {
+    incompleteReasons.push(`${discovery.builderIndexPagesUnavailable} builder-specific regional listing pages were unavailable.`);
+  }
+  if (discovery.discoveryPagesOmitted > 0) {
+    incompleteReasons.push(`${discovery.discoveryPagesOmitted} discovered builder pages were beyond the scan limit.`);
+  }
+  if (discovery.sitesChecked < discovery.sitesTotal) {
+    incompleteReasons.push(`${discovery.sitesTotal - discovery.sitesChecked} builder homepages were unavailable.`);
+  }
   const sync = {
     lastCheckedAt: new Date().toISOString(),
     lastCheckedEasternDate: checkedDate,
+    status: incompleteReasons.length ? 'partial' : 'complete',
+    incompleteReasons,
+    knownCommunitiesTotal: communities.length,
     knownCommunitiesChecked: result.checked,
+    communityCheckCoverage: Number((result.checked / communities.length).toFixed(3)),
+    builderSitesTotal: discovery.sitesTotal,
     builderSitesChecked: discovery.sitesChecked,
+    builderSiteCoverage: discovery.sitesTotal
+      ? Number((discovery.sitesChecked / discovery.sitesTotal).toFixed(3))
+      : 1,
+    discoveryPagesTotal: discovery.discoveryPagesTotal,
+    discoveryPagesChecked: discovery.discoveryPagesChecked,
+    discoveryPagesUnavailable: discovery.discoveryPagesUnavailable,
+    discoveryPagesFound: discovery.discoveryPagesFound,
+    discoveryPagesSelected: discovery.discoveryPagesSelected,
+    discoveryPagesOmitted: discovery.discoveryPagesOmitted,
+    builderIndexPagesTotal: discovery.builderIndexPagesTotal,
+    builderIndexPagesChecked: discovery.builderIndexPagesChecked,
+    builderIndexPagesUnavailable: discovery.builderIndexPagesUnavailable,
     communityPagesUnavailable: result.unavailable,
     sharedPageRecordsUnparsed: result.sharedUnparsed,
     pricesChanged: result.pricesChanged,

@@ -6,12 +6,13 @@
     "town": "Colfax",
     "url": "https://www.royalhomesofnc.com/new-homes/north-carolina/guilford-county/colfax/dillon-ridge",
     "zipCode": "27235",
-    "priceRange": "Homes from the $300's to $470's",
-    "priceRangeChecked": "2026-01-01",
-    "priceRangeSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRange": "From $394,900",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "Royal Homes of North Carolina, LLC official community listing (verified 2026-11-18)",
     "contactPhone": "336-213-9893",
     "contactEmail": "jonathan.rhnc@gmail.com",
-    "contactSource": "Reference spreadsheet (reviewed 2026-01-01)"
+    "contactSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRangeSourceUrl": "https://www.royalhomesofnc.com/new-homes/north-carolina/guilford-county/colfax/dillon-ridge"
   },
   {
     "key": "Keystone Homes|Northborough Townhomes",
@@ -35,9 +36,9 @@
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/gibsonville/edinborough",
     "zipCode": "27249",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/gibsonville/edinborough",
-    "priceRange": "From the $324s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRange": "From $323,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -79,8 +80,8 @@
     "zipCode": "27406",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/greensboro/brookhaven",
     "priceRange": "From $319,990",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "D.R. Horton community page",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -97,8 +98,8 @@
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page",
     "priceRange": "From $309,990",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)"
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)"
   },
   {
     "key": "PulteGroup|Flemingfield",
@@ -108,11 +109,12 @@
     "url": "https://www.pulte.com/homes/north-carolina/greensboro/greensboro/flemingfield-211360",
     "zipCode": "27405",
     "priceRange": "From $249,990",
-    "priceRangeChecked": "2026-01-01",
-    "priceRangeSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "PulteGroup official community page (verified 2026-11-18)",
     "contactPhone": "(336) 203-8877",
     "contactEmail": "",
-    "contactSource": "Reference spreadsheet (reviewed 2026-01-01)"
+    "contactSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRangeSourceUrl": "https://www.pulte.com/homes/north-carolina/greensboro/greensboro/flemingfield-211360"
   },
   {
     "key": "Eastwood Homes|Harbor Crossing",
@@ -140,8 +142,8 @@
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page",
     "priceRange": "From $309,990",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)"
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)"
   },
   {
     "key": "Eastwood Homes|Hayes Village",
@@ -195,9 +197,10 @@
     "contactPhone": "(919) 816-1141",
     "contactEmail": "",
     "contactSource": "Greensboro Builders Association directory",
-    "priceRange": "Not posted; contact builder for current pricing",
-    "priceRangeChecked": "",
-    "priceRangeSource": "No price range found on available listings"
+    "priceRange": "From $444,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "PulteGroup official community page (verified 2026-11-18)",
+    "priceRangeSourceUrl": "https://www.pulte.com/homes/north-carolina/greensboro/greensboro/lewiston-meadows-211686"
   },
   {
     "key": "D.R. Horton|Middleton",
@@ -207,11 +210,12 @@
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/greensboro/middleton",
     "zipCode": "27405",
     "priceRange": "From $316,990",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder/community website (checked 2026-11-17)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
-    "contactSource": "D.R. Horton community page"
+    "contactSource": "D.R. Horton community page",
+    "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/greensboro/middleton"
   },
   {
     "key": "D.R. Horton|North Village Townes",
@@ -221,8 +225,8 @@
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/greensboro/north-village-townes",
     "zipCode": "27405",
     "priceRange": "From $242,000",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "D.R. Horton community page (checked 2026-11-17)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page",
@@ -253,9 +257,10 @@
     "contactPhone": "(919) 816-1141",
     "contactEmail": "",
     "contactSource": "Greensboro Builders Association directory",
-    "priceRange": "Not posted; contact builder for current pricing",
-    "priceRangeChecked": "",
-    "priceRangeSource": "No price range found on available listings"
+    "priceRange": "From $249,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "PulteGroup official community page (verified 2026-11-18)",
+    "priceRangeSourceUrl": "https://www.pulte.com/homes/north-carolina/greensboro/greensboro/sedgefield-green-211674"
   },
   {
     "key": "Arden Group, LLC dba Arden Homes|The Farm at Cedar Hollow",
@@ -267,9 +272,10 @@
     "contactPhone": "(336) 659-9503",
     "contactEmail": "",
     "contactSource": "Greensboro Builders Association directory",
-    "priceRange": "Not posted; contact builder for current pricing",
-    "priceRangeChecked": "",
-    "priceRangeSource": "No price range found on available listings"
+    "priceRange": "From $669,900",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "Arden Group, LLC dba Arden Homes official community listing (verified 2026-11-18)",
+    "priceRangeSourceUrl": "https://www.ardenhomes.com/new-homes/north-carolina/greensboro/greensboro/farm-at-cedar-hollow"
   },
   {
     "key": "Keystone Homes|The Wilcox",
@@ -378,8 +384,8 @@
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/stokesdale/colly-farm",
     "zipCode": "27357",
     "priceRange": "From $328,990",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "D.R. Horton community page (checked 2026-11-17)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page",
@@ -392,12 +398,13 @@
     "town": "Stokesdale",
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/stokesdale/neal-place",
     "zipCode": "27537",
-    "priceRange": "Not posted; contact builder for current pricing",
-    "priceRangeChecked": "",
-    "priceRangeSource": "No price range found on available listings",
+    "priceRange": "From $319,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactNote": "See community website for sales contact",
     "contactEmail": "letstalk@drhorton.com",
-    "contactSource": "D.R. Horton community page"
+    "contactSource": "D.R. Horton community page",
+    "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/stokesdale/neal-place"
   },
   {
     "key": "Granville Homes, LLC|Hayden Park",
@@ -583,9 +590,9 @@
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page",
-    "priceRange": "From the $249s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "D.R. Horton community page (checked 2026-11-17)"
+    "priceRange": "From $268,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)"
   },
   {
     "key": "Garman Homes, LLC|Havenbrooke",
@@ -595,11 +602,12 @@
     "url": "https://www.garmanhomes.com/new-homes/nc/kernersville/havenbrooke",
     "zipCode": "27284",
     "priceRange": "From $348,490",
-    "priceRangeChecked": "2026-01-01",
-    "priceRangeSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "Garman Homes, LLC official community page (verified 2026-11-18)",
     "contactPhone": "984-217-3220",
     "contactEmail": "",
-    "contactSource": "Reference spreadsheet (reviewed 2026-01-01)"
+    "contactSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRangeSourceUrl": "https://garmanhomes.com/new-homes/nc/kernersville/havenbrooke"
   },
   {
     "key": "Eastwood Homes|Monterra",
@@ -652,12 +660,13 @@
     "town": "Kernersville",
     "url": "https://www.royalhomesofnc.com/new-homes/north-carolina/forsyth-county/kernersville/sycamore-downs",
     "zipCode": "27284",
-    "priceRange": "Homes from the Low $400's",
-    "priceRangeChecked": "2026-01-01",
-    "priceRangeSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRange": "From $357,900",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "Royal Homes of North Carolina, LLC official community listing (verified 2026-11-18)",
     "contactPhone": "336-655-8188",
     "contactEmail": "kim.rhnc@gmail.com",
-    "contactSource": "Reference spreadsheet (reviewed 2026-01-01)"
+    "contactSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRangeSourceUrl": "https://www.royalhomesofnc.com/new-homes/north-carolina/forsyth-county"
   },
   {
     "key": "Eastwood Homes|Twin Creek",
@@ -683,9 +692,10 @@
     "contactPhone": "336-392-2202",
     "contactEmail": "renee.rhnc@gmail.com",
     "contactSource": "Reference spreadsheet (reviewed 2026-01-01)",
-    "priceRange": "Not posted; contact builder for current pricing",
-    "priceRangeChecked": "",
-    "priceRangeSource": "No price range found on available listings"
+    "priceRange": "From $311,900",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "Royal Homes of North Carolina, LLC official community listing (verified 2026-11-18)",
+    "priceRangeSourceUrl": "https://www.royalhomesofnc.com/new-homes/north-carolina/forsyth-county"
   },
   {
     "key": "Arden Group, LLC dba Arden Homes|Welden Village",
@@ -832,9 +842,9 @@
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/rural-hall/chandler-pointe",
     "zipCode": "27045",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/rural-hall/chandler-pointe",
-    "priceRange": "From the $255s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRange": "From $254,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -875,9 +885,9 @@
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/winston-salem/fiddlers-landing",
     "zipCode": "27107",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/winston-salem/fiddlers-landing",
-    "priceRange": "From the $270s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRange": "From $269,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -890,9 +900,9 @@
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/winston-salem/fishel-village",
     "zipCode": "27127",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/winston-salem/fishel-village",
-    "priceRange": "From the $262s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRange": "From $259,000",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -978,8 +988,8 @@
     "zipCode": "27107",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/winston-salem/mount-hope-estates",
     "priceRange": "From $289,000",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -992,9 +1002,9 @@
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/winston-salem/quail-haven",
     "zipCode": "27107",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/winston-salem/quail-haven",
-    "priceRange": "From the $288s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRange": "From $287,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -1111,9 +1121,9 @@
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page",
-    "priceRange": "From the $355s – $409s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)"
+    "priceRange": "From $355,000 – $408,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)"
   },
   {
     "key": "D.R. Horton|Baymeade",
@@ -1123,11 +1133,12 @@
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/lexington/baymeade",
     "zipCode": "27295",
     "priceRange": "From $299,000",
-    "priceRangeChecked": "2026-01-01",
-    "priceRangeSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
-    "contactSource": "D.R. Horton community page"
+    "contactSource": "D.R. Horton community page",
+    "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/lexington/baymeade"
   },
   {
     "key": "D.R. Horton|Bryson Park",
@@ -1137,11 +1148,12 @@
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/lexington/bryson-park",
     "zipCode": "27295",
     "priceRange": "From $330,990",
-    "priceRangeChecked": "2026-01-01",
-    "priceRangeSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
-    "contactSource": "D.R. Horton community page"
+    "contactSource": "D.R. Horton community page",
+    "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/lexington/bryson-park"
   },
   {
     "key": "D.R. Horton|Evergreen Landing",
@@ -1194,11 +1206,12 @@
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/lexington/middleton-lexington",
     "zipCode": "27295",
     "priceRange": "From $269,990",
-    "priceRangeChecked": "2026-01-01",
-    "priceRangeSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
-    "contactSource": "D.R. Horton community page"
+    "contactSource": "D.R. Horton community page",
+    "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/lexington/middleton-lexington"
   },
   {
     "key": "D.R. Horton|Owens Ridge",
@@ -1208,11 +1221,12 @@
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/lexington/owens-ridge",
     "zipCode": "27292",
     "priceRange": "From $274,999",
-    "priceRangeChecked": "2026-01-01",
-    "priceRangeSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
-    "contactSource": "D.R. Horton community page"
+    "contactSource": "D.R. Horton community page",
+    "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/lexington/owens-ridge"
   },
   {
     "key": "D.R. Horton|Waverly Place",
@@ -1236,11 +1250,12 @@
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/thomasville/aspen-place",
     "zipCode": "27360",
     "priceRange": "From $268,990",
-    "priceRangeChecked": "2026-01-01",
-    "priceRangeSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
-    "contactSource": "D.R. Horton community page"
+    "contactSource": "D.R. Horton community page",
+    "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/thomasville/aspen-place"
   },
   {
     "key": "D.R. Horton|Willow Mill",
@@ -1251,8 +1266,8 @@
     "zipCode": "27360",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/thomasville/willow-mill",
     "priceRange": "From $254,990",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "D.R. Horton community page (checked 2026-11-17)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -1471,9 +1486,9 @@
     "zipCode": "27282",
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/jamestown/kinsley",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/jamestown/kinsley",
-    "priceRange": "From the $355s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRange": "From $355,000",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -1485,9 +1500,9 @@
     "zipCode": "27282",
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/jamestown/kinsley",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/jamestown/kinsley",
-    "priceRange": "From the $409s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRange": "From $408,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -1499,9 +1514,9 @@
     "zipCode": "27282",
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/jamestown/kinsley",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/jamestown/kinsley",
-    "priceRange": "From the $380s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRange": "From $379,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -1513,9 +1528,9 @@
     "zipCode": "27249",
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/gibsonville/edinborough",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/gibsonville/edinborough",
-    "priceRange": "From the $227s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRange": "From $226,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -1527,9 +1542,9 @@
     "zipCode": "27249",
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/gibsonville/edinborough",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/gibsonville/edinborough",
-    "priceRange": "From the $356s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRange": "From $355,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -1541,11 +1556,12 @@
     "zipCode": "27006",
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/bermuda-run/lybrook-village",
     "priceRange": "From $324,000",
-    "priceRangeChecked": "2026-01-01",
-    "priceRangeSource": "Reference spreadsheet (reviewed 2026-01-01)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
-    "contactSource": "D.R. Horton community page"
+    "contactSource": "D.R. Horton community page",
+    "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/bermuda-run/lybrook-village"
   },
   {
     "builderName": "D.R. Horton",
@@ -1553,9 +1569,9 @@
     "town": "Stoneville",
     "zipCode": "27048",
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/stoneville/greystone-north",
-    "priceRange": "From $274,000",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "D.R. Horton community page (checked 2026-11-17)",
+    "priceRange": "From $276,000",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page",
@@ -1568,9 +1584,9 @@
     "zipCode": "27302",
     "url": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/mebane/the-landing-at-summerhaven",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/mebane/the-landing-at-summerhaven",
-    "priceRange": "From the $333s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRange": "From $332,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -1614,9 +1630,9 @@
     "zipCode": "27253",
     "status": "Now selling",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/graham/henley-ridge",
-    "priceRange": "From the $242s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRange": "From $241,990",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -1646,8 +1662,8 @@
     "status": "New phase coming soon",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/haw-river/old-fields",
     "priceRange": "From $354,990",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder website or current regional community page (checked 2026-11-17)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -1736,9 +1752,9 @@
     "zipCode": "27302",
     "status": "Now selling",
     "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/mebane/cambridge-park-e",
-    "priceRange": "From the $349s",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "D.R. Horton community page (checked 2026-11-17)",
+    "priceRange": "From $349,000",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (price listing indexed 2026-11-18)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
     "contactSource": "D.R. Horton community page"
@@ -1797,11 +1813,12 @@
     "zipCode": "27349",
     "status": "Now selling",
     "priceRange": "From $319,000",
-    "priceRangeChecked": "2026-11-17",
-    "priceRangeSource": "Builder/community website (checked 2026-11-17)",
+    "priceRangeChecked": "2026-11-18",
+    "priceRangeSource": "D.R. Horton official community page (search listing; crawl date may vary)",
     "contactPhone": "336-438-8847",
     "contactEmail": "letstalk@drhorton.com",
-    "contactSource": "D.R. Horton community page"
+    "contactSource": "D.R. Horton community page",
+    "priceRangeSourceUrl": "https://www.drhorton.com/north-carolina/greensboro-winston-salem/snow-camp/aurora-acres"
   },
   {
     "key": "D.R. Horton|Lacy Farm",

@@ -300,7 +300,13 @@ Promise.all([
         timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short'
       }).format(new Date(syncInfo.lastCheckedAt));
       const unavailable = Number(syncInfo.communityPagesUnavailable || 0);
-      refreshNote.textContent = `Last community check: ${checkedAt} ET. ${syncInfo.knownCommunitiesChecked || 0} community pages checked${unavailable ? `; ${unavailable} could not be reached` : ''}.`;
+      const status = syncInfo.status === 'partial' ? 'Update incomplete. ' : '';
+      const checked = syncInfo.knownCommunitiesChecked || 0;
+      const total = syncInfo.knownCommunitiesTotal || checked;
+      const indexesChecked = Number(syncInfo.builderIndexPagesChecked || 0);
+      const indexesTotal = Number(syncInfo.builderIndexPagesTotal || 0);
+      const indexStatus = indexesTotal ? ` ${indexesChecked}/${indexesTotal} regional builder listings checked.` : '';
+      refreshNote.textContent = `${status}Last community check: ${checkedAt} ET. ${checked}/${total} community pages checked${unavailable ? `; ${unavailable} could not be reached` : ''}.${indexStatus}`;
     }
     builders = Array.isArray(data)
       ? data.filter(builder =>

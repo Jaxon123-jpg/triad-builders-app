@@ -16,6 +16,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -43,3 +44,18 @@ jobs:
           fi
           git commit -m "Refresh community prices and availability"
           git push
+
+      - name: Flag incomplete refresh
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const report = JSON.parse(fs.readFileSync('community-sync.json', 'utf8'));
+          console.log(`Refresh status: ${report.status}`);
+          console.log(`Community pages: ${report.knownCommunitiesChecked}/${report.knownCommunitiesTotal}`);
+          console.log(`Builder homepages: ${report.builderSitesChecked}/${report.builderSitesTotal}`);
+          console.log(`Builder-specific regional listings: ${report.builderIndexPagesChecked}/${report.builderIndexPagesTotal}`);
+          console.log(`Builder discovery pages: ${report.discoveryPagesChecked}/${report.discoveryPagesTotal}`);
+          console.log(`Discovered pages selected: ${report.discoveryPagesSelected}/${report.discoveryPagesFound}`);
+          for (const reason of report.incompleteReasons || []) console.error(reason);
+          if (report.status !== 'complete') process.exit(1);
+          NODE
