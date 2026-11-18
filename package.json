@@ -4,7 +4,8 @@
   "private": true,
   "description": "Builder directory reader for the Greensboro Builders Association",
   "scripts": {
-    "scrape": "node scrape-builders.js"
+    "scrape": "node scrape-builders.js",
+    "update:communities": "node update-communities.js"
   },
   "dependencies": {
     "cheerio": "^1.0.0"

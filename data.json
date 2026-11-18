@@ -16,14 +16,6 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/bka-builders-llc/"
   },
   {
-    "builderName": "Booe Building & Remodeling",
-    "phone": "(336) 282-8991",
-    "contactInfo": "",
-    "website": "http://www.booeremodeling.com/",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/booe-building-remodeling-2/"
-  },
-  {
     "builderName": "Brian Disney Homes, Inc.",
     "phone": "(336) 362-6067",
     "contactInfo": "",
@@ -38,14 +30,6 @@
     "website": "http://www.brianthompsonhomes.com/",
     "services": "Residential Builder, Residential Remodeling",
     "sourceUrl": "https://www.greensborobuilders.org/member/brian-thompson-homes-llc/"
-  },
-  {
-    "builderName": "BSI Recon",
-    "phone": "(336) 317-3488",
-    "contactInfo": "",
-    "website": "https://www.go-bsi.com/",
-    "services": "Renovations, Restoration, Water Mitigation",
-    "sourceUrl": "https://www.greensborobuilders.org/member/bradley-solutions-inc/"
   },
   {
     "builderName": "Builders MD, LLC",
@@ -152,14 +136,6 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/homes-built-by-design-inc/"
   },
   {
-    "builderName": "J & K Builders of NC, Inc.",
-    "phone": "(336) 617-3936",
-    "contactInfo": "",
-    "website": "http://www.jk-builds.com/",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/j-k-builders-of-nc-inc/"
-  },
-  {
     "builderName": "Jobe Custom Homes",
     "phone": "(336) 272-2772",
     "contactInfo": "",
@@ -174,22 +150,6 @@
     "website": "",
     "services": "Residential Builder",
     "sourceUrl": "https://www.greensborobuilders.org/member/john-hodgin-construction-co-inc/"
-  },
-  {
-    "builderName": "KC’s Improvement & Construction Co., Inc.",
-    "phone": "(336) 288-3865",
-    "contactInfo": "",
-    "website": "http://www.kcsimprovement.com/",
-    "services": "Commercial Remodeling, Renovations, Residential Design, Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/kcs-improvement-construction/"
-  },
-  {
-    "builderName": "KMW Builders, LLC",
-    "phone": "(336) 544-0962",
-    "contactInfo": "",
-    "website": "http://www.kmwbuilders.com/",
-    "services": "Multi-Family Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/kmw-builders-llc/"
   },
   {
     "builderName": "Kylind Services, Inc.",
@@ -280,14 +240,6 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/silverstein-construction-corp/"
   },
   {
-    "builderName": "Simple Life Remodeling",
-    "phone": "(984) 218-2780",
-    "contactInfo": "",
-    "website": "https://www.simpleliferemodel.com/",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/simple-life-remodeling/"
-  },
-  {
     "builderName": "Stanley Martin Homes",
     "phone": "(336) 282-3535",
     "contactInfo": "",
@@ -344,28 +296,12 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/wisemasterbuilder-design-custom-homes-llc/"
   },
   {
-    "builderName": "Win-Win Remodeling, LLC",
-    "phone": "(336) 252-8775",
-    "contactInfo": "",
-    "website": "http://www.w-wremodeling.com/",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/wwre-investments-llc/"
-  },
-  {
     "builderName": "Wolfe Homes",
     "phone": "(336) 314-6549",
     "contactInfo": "",
     "website": "http://www.wolfehomes.com/",
     "services": "Residential Builder, Residential Remodeling",
     "sourceUrl": "https://www.greensborobuilders.org/member/wolfe-homes-2/"
-  },
-  {
-    "builderName": "ABE Exteriors",
-    "phone": "(336) 455-2003",
-    "contactInfo": "",
-    "website": "http://www.abeexteriors.com/",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/abe-exteriors/"
   },
   {
     "builderName": "AKR Builders, Inc.",
@@ -408,22 +344,6 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/arvizu-construction-inc/"
   },
   {
-    "builderName": "Atlantic Contracting Co., Inc.",
-    "phone": "(336) 931-3109",
-    "contactInfo": "",
-    "website": "",
-    "services": "Commercial Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/atlantic-contracting-co-inc/"
-  },
-  {
-    "builderName": "Bar Construction Company, Inc.",
-    "phone": "(336) 274-2477",
-    "contactInfo": "",
-    "website": "http://www.barconstruction.com/",
-    "services": "Commercial Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/bar-construction-company-inc/"
-  },
-  {
     "builderName": "Batts Builders, LLC",
     "phone": "(336) 215-4530",
     "contactInfo": "",
@@ -438,14 +358,6 @@
     "website": "",
     "services": "Residential Builder",
     "sourceUrl": "https://www.greensborobuilders.org/member/beefy-homes-l-l-c/"
-  },
-  {
-    "builderName": "Berkley Hall Construction",
-    "phone": "(336) 315-8500",
-    "contactInfo": "",
-    "website": "http://www.bhcllc.net/",
-    "services": "Multi-Family Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/berkley-hall-construction-3/"
   },
   {
     "builderName": "Blair Construction",
@@ -464,14 +376,6 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/blu-ladder-construction-inc/"
   },
   {
-    "builderName": "Blue Moon Construction, Inc.",
-    "phone": "(336) 686-7723",
-    "contactInfo": "",
-    "website": "",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/blue-moon-construction-inc/"
-  },
-  {
     "builderName": "Blue Ridge Builders of the Triad, Inc.",
     "phone": "(336) 362-2512",
     "contactInfo": "",
@@ -480,44 +384,12 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/blue-ridge-builders-of-the-triad-inc-2/"
   },
   {
-    "builderName": "Blue Ridge Companies, Inc.",
-    "phone": "(336) 889-1576",
-    "contactInfo": "",
-    "website": "http://www.blueridgenewhome.com/",
-    "services": "Land Developer, Multi-Family Contractor, Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/blue-ridge-companies-inc-2/"
-  },
-  {
-    "builderName": "Bostian Builders, Inc.",
-    "phone": "(336) 292-4145",
-    "contactInfo": "",
-    "website": "http://www.bostianbuilders.com/",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/bostian-builders-inc-2/"
-  },
-  {
-    "builderName": "Brady Development, LLC",
-    "phone": "(336) 362-0887",
-    "contactInfo": "",
-    "website": "",
-    "services": "Land Developer",
-    "sourceUrl": "https://www.greensborobuilders.org/member/brady-development-llc/"
-  },
-  {
     "builderName": "Brian Riker Homes, LLC",
     "phone": "(336) 669-7642",
     "contactInfo": "",
     "website": "http://www.brianrikerhomes.com/",
     "services": "Residential Builder, Residential Remodeling",
     "sourceUrl": "https://www.greensborobuilders.org/member/brian-riker-homes-llc/"
-  },
-  {
-    "builderName": "Brown Investment Properties",
-    "phone": "(336) 379-8771",
-    "contactInfo": "",
-    "website": "http://www.bipinc.com/",
-    "services": "Land Developer, Multi-Family Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/brown-investment-properties/"
   },
   {
     "builderName": "BWP Custom Builders",
@@ -552,14 +424,6 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/carolina-craft-builders-inc/"
   },
   {
-    "builderName": "Carraway Construction, Inc.",
-    "phone": "(336) 382-2553",
-    "contactInfo": "",
-    "website": "",
-    "services": "Commercial Remodeling, Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/carraway-construction-inc/"
-  },
-  {
     "builderName": "Castro Home Pro",
     "phone": "(336) 380-9875",
     "contactInfo": "",
@@ -590,14 +454,6 @@
     "website": "http://www.chrisclementhomebuilder.com/",
     "services": "Residential Builder",
     "sourceUrl": "https://www.greensborobuilders.org/member/chris-clement-home-bldrs-inc/"
-  },
-  {
-    "builderName": "Civil Site Works, Inc. dba Civil Builders",
-    "phone": "(336) 707-7615",
-    "contactInfo": "",
-    "website": "",
-    "services": "Commercial Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/civil-site-works-inc/"
   },
   {
     "builderName": "CJ Builders, Inc.",
@@ -646,22 +502,6 @@
     "website": "https://www.comershuford.com/",
     "services": "Additions, Residential Builder, Restoration",
     "sourceUrl": "https://www.greensborobuilders.org/member/c-and-c-developers-llc/"
-  },
-  {
-    "builderName": "Comet Builders, LLC",
-    "phone": "",
-    "contactInfo": "",
-    "website": "https://www.cometdev.com/",
-    "services": "Multi-Family Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/comet-builders-llc/"
-  },
-  {
-    "builderName": "Commercial General Construction Services, Inc.",
-    "phone": "(336) 345-0049",
-    "contactInfo": "",
-    "website": "",
-    "services": "Commercial Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/commercial-general-construction-services-inc/"
   },
   {
     "builderName": "Community Housing Solutions",
@@ -736,14 +576,6 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/ethan-anderson-development-llc/"
   },
   {
-    "builderName": "Evolve Construction, LLC",
-    "phone": "(336) 544-6205",
-    "contactInfo": "",
-    "website": "http://www.evolvecos.com/",
-    "services": "Multi-Family Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/evolve-construction-llc-2/"
-  },
-  {
     "builderName": "F2 Construction and Development",
     "phone": "(336) 501-2029",
     "contactInfo": "",
@@ -768,28 +600,12 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/flipped-by-her-llc/"
   },
   {
-    "builderName": "FM Contracting, LLC",
-    "phone": "(336) 601-9530",
-    "contactInfo": "",
-    "website": "http://www.fmcontractingllc.com/",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/fm-contracting-llc/"
-  },
-  {
     "builderName": "Foundation Home Builders, LLC",
     "phone": "(336) 944-6807",
     "contactInfo": "",
     "website": "http://www.foundationhomebuilders.com/",
     "services": "Residential Builder",
     "sourceUrl": "https://www.greensborobuilders.org/member/foundation-home-builders-llc/"
-  },
-  {
-    "builderName": "Four Star Maintenance, LLC",
-    "phone": "(336) 601-0000",
-    "contactInfo": "",
-    "website": "http://www.kickassconcepts.com/",
-    "services": "Commercial Contractor, Commercial Remodeling, Land Developer",
-    "sourceUrl": "https://www.greensborobuilders.org/member/four-star-maintenance-llc/"
   },
   {
     "builderName": "Frye Build and Design",
@@ -808,28 +624,12 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/garman-homes-llc-4/"
   },
   {
-    "builderName": "Green Edge Construction, Inc.",
-    "phone": "(336) 337-9916",
-    "contactInfo": "",
-    "website": "",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/green-edge-construction-inc/"
-  },
-  {
     "builderName": "Green State Power/Green State Builders",
     "phone": "(336) 446-9382",
     "contactInfo": "",
     "website": "http://www.greenstatepower.com/",
     "services": "Commercial Contractor, Residential Builder",
     "sourceUrl": "https://www.greensborobuilders.org/member/green-state-power-green-state-builders/"
-  },
-  {
-    "builderName": "GreenHawk",
-    "phone": "(919) 861-2929",
-    "contactInfo": "",
-    "website": "http://www.greenhawkcorp.com/",
-    "services": "Real Estate Developer",
-    "sourceUrl": "https://www.greensborobuilders.org/member/greenhawk/"
   },
   {
     "builderName": "Greenstone Homes, LLC",
@@ -856,36 +656,12 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/guilford-pools/"
   },
   {
-    "builderName": "GW Property Solutions, LLC",
-    "phone": "(336) 337-1539",
-    "contactInfo": "",
-    "website": "",
-    "services": "Restoration",
-    "sourceUrl": "https://www.greensborobuilders.org/member/gw-property-solutions-llc/"
-  },
-  {
-    "builderName": "Habitat for Humanity of Greater Greensboro",
-    "phone": "(336) 232-0127",
-    "contactInfo": "",
-    "website": "http://www.habitatgreensboro.org/",
-    "services": "Land Developer, Multi-Family Contractor, Residential Builder",
-    "sourceUrl": "https://www.greensborobuilders.org/member/habitat-for-humanity-of-greater-greensboro-2/"
-  },
-  {
     "builderName": "Hawes Real Estate",
     "phone": "(336) 455-3997",
     "contactInfo": "",
     "website": "http://www.hawesrealestate.com/",
     "services": "Residential Builder, Residential Remodeling",
     "sourceUrl": "https://www.greensborobuilders.org/member/hawes-real-estate/"
-  },
-  {
-    "builderName": "Hawthorne Construction",
-    "phone": "(336) 291-1527",
-    "contactInfo": "",
-    "website": "",
-    "services": "Multi-Family Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/hawthorne-construction/"
   },
   {
     "builderName": "HJ Legacy Builders LLC",
@@ -896,28 +672,12 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/hj-legacy-builders-llc/"
   },
   {
-    "builderName": "Holden Building Company, Inc.",
-    "phone": "(336) 854-0155",
-    "contactInfo": "",
-    "website": "http://www.holdenbuilding.com/",
-    "services": "Commercial Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/holden-building-company-inc/"
-  },
-  {
     "builderName": "HPL Builders LLC",
     "phone": "(336) 558-1194",
     "contactInfo": "",
     "website": "",
     "services": "Residential Builder",
     "sourceUrl": "https://www.greensborobuilders.org/member/hpl-builders-llc/"
-  },
-  {
-    "builderName": "Hughes Home Improvement and Remodeling",
-    "phone": "(336) 255-9536",
-    "contactInfo": "",
-    "website": "http://www.hugheshir.com/",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/hughes-home-improvement-and-remodeling/"
   },
   {
     "builderName": "Hunting and Habitats, Inc.",
@@ -1024,14 +784,6 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/koury-corporation/"
   },
   {
-    "builderName": "L and P Construction Service, Inc.",
-    "phone": "(336) 508-1605",
-    "contactInfo": "",
-    "website": "http://www.landpconstruction.com/",
-    "services": "Commercial Remodeling, Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/l-and-p-construction-service-inc/"
-  },
-  {
     "builderName": "Lakenridge Builders, Inc.",
     "phone": "(336) 587-6241",
     "contactInfo": "",
@@ -1064,14 +816,6 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/lansink-custom-homes-llc/"
   },
   {
-    "builderName": "Laughlin-Sutton Construction Co.",
-    "phone": "(336) 375-0095",
-    "contactInfo": "",
-    "website": "http://www.laughinsutton.com/",
-    "services": "Commercial Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/laughlin-sutton-construction-co-2/"
-  },
-  {
     "builderName": "LCF Construction and Remodeling, LLC",
     "phone": "(336) 451-6900",
     "contactInfo": "",
@@ -1096,28 +840,12 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/lennar-homes/"
   },
   {
-    "builderName": "LeoTerra Development, Inc.",
-    "phone": "(336) 279-7280",
-    "contactInfo": "",
-    "website": "http://www.leoterradevelopment.com/",
-    "services": "Land Developer",
-    "sourceUrl": "https://www.greensborobuilders.org/member/l-d-equity-inc/"
-  },
-  {
     "builderName": "Lilly Homes Corporation",
     "phone": "(336) 870-6775",
     "contactInfo": "",
     "website": "",
     "services": "Residential Builder",
     "sourceUrl": "https://www.greensborobuilders.org/member/lilly-homes-corporation/"
-  },
-  {
-    "builderName": "Lomax Construction",
-    "phone": "(336) 992-7000",
-    "contactInfo": "",
-    "website": "http://www.lomaxconstruction.com/",
-    "services": "Commercial Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/lomax-construction/"
   },
   {
     "builderName": "Lowery Custom Construction, Inc.",
@@ -1134,14 +862,6 @@
     "website": "http://www.mjdevelopers.com/",
     "services": "Residential Builder, Residential Remodeling",
     "sourceUrl": "https://www.greensborobuilders.org/member/m-j-developers-inc/"
-  },
-  {
-    "builderName": "M. Michael Elkis Co., Inc",
-    "phone": "(336) 299-2213",
-    "contactInfo": "",
-    "website": "http://www.melkis.com/",
-    "services": "Architectural Specialties",
-    "sourceUrl": "https://www.greensborobuilders.org/member/m-michael-elkis-co-inc/"
   },
   {
     "builderName": "MCM Resourcing NC, LLC",
@@ -1240,14 +960,6 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/otey-construction-inc/"
   },
   {
-    "builderName": "Parr Construction",
-    "phone": "(336) 784-9922",
-    "contactInfo": "",
-    "website": "",
-    "services": "Commercial Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/parr-construction/"
-  },
-  {
     "builderName": "Paul Joseph Custom, Inc.",
     "phone": "(336) 202-5163",
     "contactInfo": "",
@@ -1264,44 +976,12 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/pegram-built-homes-llc/"
   },
   {
-    "builderName": "Penn Construction",
-    "phone": "(336) 580-5977",
-    "contactInfo": "",
-    "website": "http://www.penn-construction.com/",
-    "services": "Commercial Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/penn-construction-2/"
-  },
-  {
     "builderName": "Perch Construction LLC",
     "phone": "(336) 270-9496",
     "contactInfo": "",
     "website": "http://www.perchconstruction.com/",
     "services": "Residential Builder, Residential Remodeling",
     "sourceUrl": "https://www.greensborobuilders.org/member/perch-construction-llc/"
-  },
-  {
-    "builderName": "Pinetop Construction Company, LLC",
-    "phone": "(336) 542-7498",
-    "contactInfo": "",
-    "website": "http://www.pinetopconstructioncompany.com/",
-    "services": "Commercial Contractor, Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/pinetop-construction-company-llc/"
-  },
-  {
-    "builderName": "Prestige Land & Site Works",
-    "phone": "(704) 775-6736",
-    "contactInfo": "",
-    "website": "http://www.prestigecorp.com/",
-    "services": "Land Developer, Site Works Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/prestige-land-site-works-2/"
-  },
-  {
-    "builderName": "Preston Development Group, LLC",
-    "phone": "(336) 370-6134",
-    "contactInfo": "",
-    "website": "http://www.prestoncommunities.com/",
-    "services": "Multi-Family Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/preston-development-group-llc/"
   },
   {
     "builderName": "ProBuilt Construction, Inc.",
@@ -1326,14 +1006,6 @@
     "website": "http://www.pultegroup.com/",
     "services": "Residential Builder",
     "sourceUrl": "https://www.greensborobuilders.org/member/pultegroup-4/"
-  },
-  {
-    "builderName": "Pursley Construction NC",
-    "phone": "(336) 302-6328",
-    "contactInfo": "",
-    "website": "https://www.lehtihomes.com/",
-    "services": "Land Developer",
-    "sourceUrl": "https://www.greensborobuilders.org/member/lehti-homes/"
   },
   {
     "builderName": "R and B General Construction",
@@ -1376,28 +1048,12 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/ran-dye-creations/"
   },
   {
-    "builderName": "Re-Bath of the Triad",
-    "phone": "",
-    "contactInfo": "",
-    "website": "http://www.triadrebath.com/",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/re-bath-of-the-triad-2/"
-  },
-  {
     "builderName": "RE3 Builders & Renovations, Inc.",
     "phone": "(336) 938-0051",
     "contactInfo": "",
     "website": "",
     "services": "Residential Builder, Residential Remodeling",
     "sourceUrl": "https://www.greensborobuilders.org/member/re3-builders-renovations-inc/"
-  },
-  {
-    "builderName": "Renata Renovations",
-    "phone": "(336) 617-9292",
-    "contactInfo": "",
-    "website": "http://www.renatarenovations.com/",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/renata-renovations/"
   },
   {
     "builderName": "Renovation Works, Inc.",
@@ -1416,14 +1072,6 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/richard-dunn-construction-inc/"
   },
   {
-    "builderName": "Risa Construction, LLC",
-    "phone": "(336) 392-3094",
-    "contactInfo": "",
-    "website": "http://www.risaconstructionllc.com/",
-    "services": "Commercial Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/risa-construction-llc/"
-  },
-  {
     "builderName": "Rival Construction, Inc.",
     "phone": "(336) 235-2444",
     "contactInfo": "",
@@ -1438,14 +1086,6 @@
     "website": "http://www.rmjbuilders.com/",
     "services": "Commercial Remodeling, Land Developer, Residential Builder, Residential Remodeling",
     "sourceUrl": "https://www.greensborobuilders.org/member/rmj-builders-llc-4/"
-  },
-  {
-    "builderName": "RocDoc Restorations LLC",
-    "phone": "(216) 346-5066",
-    "contactInfo": "",
-    "website": "",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/rocdoc-restorations-llc/"
   },
   {
     "builderName": "Royal Homes of North Carolina, LLC",
@@ -1486,14 +1126,6 @@
     "website": "http://www.schumacherhomes.com/",
     "services": "Residential Builder",
     "sourceUrl": "https://www.greensborobuilders.org/member/schumacher-homes-of-nc/"
-  },
-  {
-    "builderName": "Signature Development Group, LLC",
-    "phone": "(336) 294-9199",
-    "contactInfo": "",
-    "website": "http://www.signaturepropertygroup.com/",
-    "services": "Multi-Family Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/signature-development-group-llc/"
   },
   {
     "builderName": "Soulful Haven Homes",
@@ -1600,36 +1232,12 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/tapias-homes-llc/"
   },
   {
-    "builderName": "The Carroll Companies",
-    "phone": "(336) 274-8531",
-    "contactInfo": "",
-    "website": "http://www.thecarrollcompanies.com/",
-    "services": "Land Developer",
-    "sourceUrl": "https://www.greensborobuilders.org/member/the-carroll-companies/"
-  },
-  {
-    "builderName": "Thomas Carpentry & Construction, Inc.",
-    "phone": "(336) 522-9791",
-    "contactInfo": "",
-    "website": "http://www.thomascarpentryandconstruction.com/",
-    "services": "Commercial Contractor, Commercial Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/thomas-carpentry-construction-2/"
-  },
-  {
     "builderName": "Thomas Hobson Builder",
     "phone": "(336) 362-6728",
     "contactInfo": "",
     "website": "http://www.thomashobsonbuilder.com/",
     "services": "Residential Builder, Residential Remodeling",
     "sourceUrl": "https://www.greensborobuilders.org/member/thomas-hobson-builder/"
-  },
-  {
-    "builderName": "Thomas Stanley Grading & Hauling, Inc.",
-    "phone": "(336) 643-6153",
-    "contactInfo": "",
-    "website": "http://www.thomasstanleygrading.com/",
-    "services": "Commercial Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/thomas-stanley-grading-hauling-inc/"
   },
   {
     "builderName": "Tim Frazier Builders, Inc.",
@@ -1656,22 +1264,6 @@
     "sourceUrl": "https://www.greensborobuilders.org/member/toledo-homes-llc/"
   },
   {
-    "builderName": "Triad Building & Renovations, LLC",
-    "phone": "(910) 409-2680",
-    "contactInfo": "",
-    "website": "http://www.renovatethetriad.com/",
-    "services": "Residential Remodeling",
-    "sourceUrl": "https://www.greensborobuilders.org/member/triad-building-renovations-llc/"
-  },
-  {
-    "builderName": "Triad Classic Homes LLC",
-    "phone": "(336) 315-2129",
-    "contactInfo": "",
-    "website": "http://www.colmarcontracting.com/",
-    "services": "Land Developer",
-    "sourceUrl": "https://www.greensborobuilders.org/member/triad-classic-homes-llc/"
-  },
-  {
     "builderName": "Triad Core Builders",
     "phone": "(336) 509-2640",
     "contactInfo": "",
@@ -1686,14 +1278,6 @@
     "website": "",
     "services": "Residential Builder, Residential Remodeling",
     "sourceUrl": "https://www.greensborobuilders.org/member/triplett-builders-inc/"
-  },
-  {
-    "builderName": "Trisect Commercial, LLC",
-    "phone": "(336) 763-0250",
-    "contactInfo": "",
-    "website": "",
-    "services": "Commercial Contractor",
-    "sourceUrl": "https://www.greensborobuilders.org/member/trisect-commercial-llc/"
   },
   {
     "builderName": "Urban South Corporation",
@@ -1774,14 +1358,6 @@
     "website": "",
     "services": "Residential Builder, Residential Remodeling",
     "sourceUrl": "https://www.greensborobuilders.org/member/worth-builders/"
-  },
-  {
-    "builderName": "Wynnefield Properties",
-    "phone": "(336) 454-6134",
-    "contactInfo": "",
-    "website": "",
-    "services": "Land Developer",
-    "sourceUrl": "https://www.greensborobuilders.org/member/wynnefield-properties/"
   },
   {
     "builderName": "Z.N. Cobb Builders",

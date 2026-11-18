@@ -95,8 +95,15 @@ async function main() {
     const profile = profiles[i];
     try {
       const detail = await getPage(profile.url);
-      builders.push(profileData(detail, profile.url, profile.name));
-      console.log(`[${i + 1}/${profiles.length}] ${profile.name}`);
+      const builder = profileData(detail, profile.url, profile.name);
+      const isResidentialBuilder = builder.services.split(',').some(service => service.trim().toLowerCase() === 'residential builder');
+      const isHabitatForHumanity = builder.builderName.toLowerCase().includes('habitat for humanity');
+      if (isResidentialBuilder && !isHabitatForHumanity) {
+        builders.push(builder);
+        console.log(`[${i + 1}/${profiles.length}] ${profile.name}`);
+      } else {
+        console.log(`[${i + 1}/${profiles.length}] Skipped ${profile.name} (not categorized as a Residential Builder)`);
+      }
     } catch (error) {
       console.warn(`Skipped ${profile.name}: ${error.message}`);
     }

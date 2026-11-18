@@ -4,96 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>New Construction Search Database</title>
-  <style>
-    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17212b; background: #f4f7f8; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    header { padding: 2.5rem max(1.25rem, calc((100% - 1100px) / 2)); background: #123b4a; color: white; }
-    h1 { margin: 0 0 .5rem; font-size: clamp(1.8rem, 4vw, 2.7rem); }
-    header p { margin: 0; color: #d5e5e9; }
-    main { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem; }
-    .toolbar { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    #search { flex: 1 1 260px; padding: .75rem .9rem; border: 1px solid #b8c6cc; border-radius: 8px; font: inherit; }
-    #count { color: #52616a; }
-    #status { padding: 1.5rem; text-align: center; color: #52616a; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-    .card { padding: 1.2rem; border: 1px solid #dce4e7; border-radius: 10px; background: white; box-shadow: 0 2px 8px #1739470a; }
-    .card h2 { margin: 0 0 .8rem; color: #123b4a; font-size: 1.15rem; }
-    .card p { margin: .4rem 0; line-height: 1.45; overflow-wrap: anywhere; }
-    .label { color: #52616a; font-weight: 650; }
-    a { color: #08758d; }
-    footer { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem 2rem; color: #64737a; font-size: .9rem; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
   <header>
-    <h1>New Construction Search Database</h1>
-    <p>Greensboro Builders Association builder directory</p>
+    <div class="header-content">
+      <h1>New Construction Search Database</h1>
+      <p>Chris Pappalardo Team at Keller Williams One Realty</p>
+    </div>
+    <img class="team-logo" src="assets/chris-pappalardo-team-logo.png" alt="Chris Pappalardo Team">
+    <a class="photo-credit" href="https://unsplash.com/photos/a-house-under-construction-in-the-middle-of-a-field-FW1XhtGsdBA" target="_blank" rel="noopener noreferrer">Photo by Troy Mortier on Unsplash</a>
   </header>
   <main>
-    <div class="toolbar">
-      <input id="search" type="search" placeholder="Search builders, services, or contact info" aria-label="Search builders">
-      <span id="count" aria-live="polite"></span>
+    <div class="tabs" role="tablist" aria-label="Database views">
+      <button class="tab-button active" id="directory-tab" type="button" role="tab" aria-selected="true" aria-controls="directory-view">Builder directory</button>
+      <button class="tab-button" id="map-tab" type="button" role="tab" aria-selected="false" aria-controls="map-view">Community map</button>
     </div>
-    <p id="status" role="status">Loading builder entries…</p>
-    <section id="builders" class="grid" aria-label="Builder entries"></section>
+    <section id="directory-view" role="tabpanel" aria-labelledby="directory-tab">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search builders, services, or contact info" aria-label="Search builders">
+        <span id="count" aria-live="polite"></span>
+      </div>
+      <p id="status" role="status">Loading builder entries…</p>
+      <section id="builders" class="grid" aria-label="Builder entries"></section>
+    </section>
+    <section id="map-view" role="tabpanel" aria-labelledby="map-tab" hidden>
+      <p class="map-intro">Select a ZIP code below to see its listed new construction communities.</p>
+      <p class="community-refresh-note">Community prices and availability are scheduled for a nightly refresh.</p>
+      <div class="map-layout">
+        <div id="community-map" role="application" aria-label="Interactive map of community ZIP codes"></div>
+        <aside class="map-sidebar" aria-live="polite">
+          <h2 id="map-panel-title">Community ZIP codes</h2>
+          <p id="map-panel-help">Choose a ZIP code marker on the map.</p>
+          <div id="zip-quick-list" class="zip-quick-list" aria-label="ZIP code buttons"></div>
+          <div id="zip-communities" class="zip-communities"></div>
+        </aside>
+      </div>
+      <p id="map-status" class="map-status" role="status" hidden></p>
+      <p class="map-attribution-note">Map tiles © OpenStreetMap contributors. ZIP markers use ZIP Code Tabulation Area centroid coordinates.</p>
+    </section>
   </main>
-  <footer>Source: Greensboro Builders Association member directory. Run <code>npm run scrape</code> to refresh the JSON data and CSV export.</footer>
-  <script>
-    const status = document.querySelector('#status');
-    const grid = document.querySelector('#builders');
-    const search = document.querySelector('#search');
-    const count = document.querySelector('#count');
-    let builders = [];
-
-    function render() {
-      const query = search.value.trim().toLowerCase();
-      const shown = builders.filter(builder => Object.values(builder).join(' ').toLowerCase().includes(query));
-      grid.replaceChildren();
-      for (const builder of shown) {
-        const card = document.createElement('article');
-        card.className = 'card';
-        const heading = document.createElement('h2');
-        heading.textContent = builder.builderName || 'Unnamed builder';
-        card.append(heading);
-
-        const addText = (label, value) => {
-          if (!value) return;
-          const p = document.createElement('p');
-          const strong = document.createElement('span');
-          strong.className = 'label';
-          strong.textContent = label + ': ';
-          p.append(strong, document.createTextNode(value));
-          card.append(p);
-        };
-        addText('Phone / contact', builder.phone || builder.contactInfo);
-        if (builder.website) {
-          const p = document.createElement('p');
-          const label = document.createElement('span');
-          label.className = 'label'; label.textContent = 'Website: ';
-          const link = document.createElement('a');
-          link.href = builder.website; link.textContent = builder.website; link.target = '_blank'; link.rel = 'noopener noreferrer';
-          p.append(label, link); card.append(p);
-        }
-        addText('Services', builder.services);
-        grid.append(card);
-      }
-      count.textContent = `${shown.length} of ${builders.length} builders`;
-      status.hidden = shown.length > 0;
-      status.textContent = builders.length ? (shown.length ? '' : 'No matching builders.') : 'No builder data yet. Run npm run scrape to load the directory.';
-    }
-
-    search.addEventListener('input', render);
-    fetch('./data.json').then(response => {
-      if (!response.ok) throw new Error('Could not load data.json');
-      return response.json();
-    }).then(data => {
-      builders = Array.isArray(data) ? data : [];
-      render();
-    }).catch(error => {
-      status.textContent = 'Could not load builder data. Start a local web server and run the scraper first.';
-      console.error(error);
-    });
-  </script>
+  <footer>Source: Greensboro Builders Association member directory.</footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
