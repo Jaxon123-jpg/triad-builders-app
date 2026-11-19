@@ -6,6 +6,14 @@ const DIRECTORY_URL = 'https://www.greensborobuilders.org/membership-types/build
 const OUTPUT_JSON = path.join(__dirname, 'data.json');
 const OUTPUT_CSV = path.join(__dirname, 'builders.csv');
 const HEADERS = { 'user-agent': 'NewConstructionSearchDatabase/1.0 (student directory reader)' };
+const SUPPLEMENTAL_BUILDERS = [{
+  builderName: 'True Homes',
+  phone: '(803) 824-2900',
+  contactInfo: 'Email: info@truehomesusa.com',
+  website: 'https://www.truehomes.com/',
+  services: 'Residential Builder, On Your Lot Home Builder',
+  sourceUrl: 'https://www.truehomes.com/'
+}];
 
 async function getPage(url) {
   const response = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(20000) });
@@ -110,6 +118,10 @@ async function main() {
   }
 
   if (!builders.length) throw new Error('No builder profile pages could be read; output files were not replaced.');
+  const builderNames = new Set(builders.map(builder => builder.builderName.toLowerCase()));
+  for (const builder of SUPPLEMENTAL_BUILDERS) {
+    if (!builderNames.has(builder.builderName.toLowerCase())) builders.push(builder);
+  }
   await fs.writeFile(OUTPUT_JSON, `${JSON.stringify(builders, null, 2)}\n`, 'utf8');
   const columns = ['builderName', 'phone', 'contactInfo', 'website', 'services', 'sourceUrl'];
   const csv = [columns.map(csvCell).join(','), ...builders.map(builder => columns.map(key => csvCell(builder[key])).join(','))].join('\r\n');

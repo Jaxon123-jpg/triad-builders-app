@@ -8,7 +8,6 @@ const directoryView = document.querySelector('#directory-view');
 const mapView = document.querySelector('#map-view');
 const mapElement = document.querySelector('#community-map');
 const mapStatus = document.querySelector('#map-status');
-const refreshNote = document.querySelector('#community-refresh-note');
 const panelTitle = document.querySelector('#map-panel-title');
 const panelHelp = document.querySelector('#map-panel-help');
 const quickList = document.querySelector('#zip-quick-list');
@@ -144,7 +143,7 @@ function showZip(zipCode) {
 
     const price = document.createElement('span');
     price.className = 'zip-community-meta';
-    price.textContent = `Price Range: ${community.priceRange || 'Contact builder for current pricing'}`;
+    price.textContent = `Price Range: ${community.priceRange || 'Contact builder for pricing details'}`;
     item.append(price);
 
     const contact = document.createElement('span');
@@ -290,34 +289,9 @@ Promise.all([
   fetch('./communities.json', { cache: 'no-store' }).then(response => response.ok ? response.json() : [])
     .catch(() => []),
   fetch('./zip-coordinates.json', { cache: 'no-store' }).then(response => response.ok ? response.json() : ({}))
-    .catch(() => ({})),
-  fetch('./community-sync.json', { cache: 'no-store' }).then(response => response.ok ? response.json() : null)
-    .catch(() => null),
-  fetch('./community-discovery-sync.json', { cache: 'no-store' }).then(response => response.ok ? response.json() : null)
-    .catch(() => null)
+    .catch(() => ({}))
 ])
-  .then(([data, communityData, coordinateData, syncInfo, discoverySync]) => {
-    if (refreshNote) {
-      const notes = [];
-      if (syncInfo?.lastCheckedAt) {
-        const checkedAt = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short'
-        }).format(new Date(syncInfo.lastCheckedAt));
-        const unavailable = Number(syncInfo.communityPagesUnavailable || 0);
-        const status = syncInfo.status === 'partial' ? 'Update incomplete. ' : '';
-        const checked = syncInfo.knownCommunitiesChecked || 0;
-        const total = syncInfo.knownCommunitiesTotal || checked;
-        notes.push(`${status}Last community check: ${checkedAt} ET. ${checked}/${total} community pages checked${unavailable ? `; ${unavailable} could not be reached` : ''}.`);
-      }
-      if (discoverySync?.lastCheckedAt) {
-        const discoveryAt = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short'
-        }).format(new Date(discoverySync.lastCheckedAt));
-        const discoveryStatus = discoverySync.status === 'partial' ? 'Discovery incomplete. ' : '';
-        notes.push(`${discoveryStatus}Last builder discovery: ${discoveryAt} ET (batch ${discoverySync.discoveryBatch}/${discoverySync.discoveryBatchCount}).`);
-      }
-      if (notes.length) refreshNote.textContent = notes.join(' ');
-    }
+  .then(([data, communityData, coordinateData]) => {
     builders = Array.isArray(data)
       ? data.filter(builder =>
         (builder.services || '').split(',').some(service => service.trim().toLowerCase() === 'residential builder') &&

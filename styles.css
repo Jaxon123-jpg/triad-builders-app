@@ -45,7 +45,6 @@ footer { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem 2rem; color: #
 .tab-button:focus-visible, .zip-marker:focus-visible, .zip-quick-button:focus-visible { outline: 3px solid #ec9f43; outline-offset: 2px; }
 [role="tabpanel"][hidden] { display: none; }
 .map-intro { margin: 0 0 1rem; color: #52616a; }
-.community-refresh-note { margin: -.65rem 0 1rem; color: #64737a; font-size: .82rem; }
 .map-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(270px, .8fr); min-height: 600px; border: 1px solid #dce4e7; border-radius: 10px; overflow: hidden; background: white; }
 #community-map { width: 100%; height: 70vh; min-height: 600px; background: #e6ecee; }
 .map-sidebar { max-height: 70vh; min-height: 600px; padding: 1rem; overflow-y: auto; }

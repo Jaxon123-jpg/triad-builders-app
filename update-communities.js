@@ -21,7 +21,7 @@ const COMMUNITY_SIGNAL = /new homes?|new construction|now selling|coming soon|mo
 const SOLD_OUT_SIGNAL = /sold\s*out|no\s+(?:new\s+)?homes?\s+(?:are\s+)?(?:available|remaining)|all\s+homes?\s+(?:are\s+)?sold|community\s+(?:is\s+)?closed|final\s+home\s+sold/i;
 const MISSING_PAGE_SIGNAL = /page not found|404\s+(?:error|not found)|we (?:could not|can't) find (?:this|the) page|this community (?:page )?could not be found|this page is no longer available/i;
 const GENERIC_TITLES = /^(?:home|homes|new homes?|new home communities|communities|neighborhoods|locations|available homes?|find a home|home page|welcome)$/i;
-const NON_COMMUNITY_TITLES = /^(?:about us|blog|careers|financing(?: your new home)?|floor plans?|have a question\??|land acquisition|maintenance tips|meet the team|our galleries|our process|realtors|testimonials|warranty|available homes and homesites|available properties|homes\s*\+\s*lots for sale)$/i;
+const NON_COMMUNITY_TITLES = /^(?:about us|blog|careers|financing(?: your new home)?|floor plans?|have a question\??|land acquisition|maintenance tips|meet the team|our galleries|our process|realtors|testimonials|warranty|available homes and homesites|available properties|homes\s*\+\s*lots for sale|new construction homes? for sale in .+)$/i;
 const NON_COMMUNITY_PATHS = /\/(?:about-us|blog|careers|financing|floor-plans|contact-us|land-acquisition|maintenance-tips|meet-the-team|our-galleries|our-process|realtors|testimonials|warranty|availableproperties)\/?$/i;
 
 // Regional builder landing pages provide stronger discovery coverage than a homepage alone.
@@ -43,6 +43,12 @@ const BUILDER_INDEX_URLS = {
   'Royal Homes of North Carolina, LLC': [
     'https://www.royalhomesofnc.com/new-homes/north-carolina/forsyth-county',
     'https://www.royalhomesofnc.com/new-homes/north-carolina/guilford-county'
+  ],
+  'True Homes': [
+    'https://www.truehomes.com/communities',
+    'https://www.truehomes.com/new-construction-homes/nc/greensboro',
+    'https://www.truehomes.com/new-construction-homes/nc/high-point',
+    'https://www.truehomes.com/new-construction-homes/nc/winston-salem'
   ]
 };
 
@@ -223,6 +229,33 @@ function priceFromPage(pageText) {
 
 function priceFromText(value, includeRounded) {
   const text = clean(value);
+  // Some builders publish the starting band separately from plan and inventory prices.
+  // Prefer that community-level statement (for example, Lennar's "Low $200s") over a
+  // more expensive individual home price later on the page.
+  const band = String.raw`(?:low|mid|high|upper)\s+\$?\d{2,3}s`;
+  const normalizeBand = value => clean(value).replace(/\s+/g, ' ').replace(/\$(\d)/, '$$$1');
+  const explicitStartingBand = text.match(new RegExp(String.raw`\b(?:starting\s+from|starting\s+price)\s*[:\-]?\s*(?:the\s+)?(${band})`, 'i'));
+  if (explicitStartingBand) {
+    const normalized = normalizeBand(explicitStartingBand[1]);
+    return normalized.charAt(0).toUpperCase() + normalized.slice(1);
+  }
+  const mixedBandRange = text.match(/\b((?:low|mid|high|upper)\s+\$?\d{2,3}['’]?s?)\s*(?:to|through|[-–—])\s*((?:low|mid|high|upper)\s+\$?\d(?:\.\d+)?\s*(?:m|million))\b/i);
+  if (mixedBandRange) {
+    return `${normalizeBand(mixedBandRange[1]).replace(/['’]s?$/i, 's')} - ${normalizeBand(mixedBandRange[2])}`;
+  }
+  const statedBandRange = text.match(new RegExp(String.raw`(${band})\s*[-–—]\s*(${band})`, 'i'));
+  if (statedBandRange) {
+    return `${normalizeBand(statedBandRange[1])} - ${normalizeBand(statedBandRange[2])}`;
+  }
+  const statedBand = text.match(new RegExp(String.raw`\b(${band})\b`, 'i'));
+  if (statedBand) {
+    const prefix = text.slice(Math.max(0, statedBand.index - 24), statedBand.index);
+    const normalized = normalizeBand(statedBand[1]);
+    if (/homes\s+from\s+(?:the\s+)?$/i.test(prefix)) return `Homes from the ${normalized}`;
+    if (/from\s+(?:the\s+)?$/i.test(prefix)) return `From the ${normalized}`;
+    return normalized;
+  }
+
   const exactAmount = String.raw`\$\s?\d{1,3}(?:,\d{3})+(?:\.\d{2})?`;
   const exactStartingPrice = new RegExp(String.raw`(?:start(?:ing)?\s+(?:at|from|in)|priced\s+(?:from|at|in)|prices?\s+(?:start(?:ing)?\s+at|from)|homes?\s+(?:from|in|start(?:ing)?\s+(?:at|from|in))|from)\s+(?:the\s+)?(${exactAmount})`, 'ig');
   for (const exactMatch of text.matchAll(exactStartingPrice)) {
@@ -631,8 +664,11 @@ async function updateKnownCommunities(communities, archive, zipCoordinates, chec
   return { communities: kept, checked, pricesChanged, removed, unavailable, sharedUnparsed };
 }
 
-async function discoverBuilderPages(builders, communities, zipCoordinates, coverage, checkedDate) {
+async function discoverBuilderPages(builders, communities, zipCoordinates, coverage, checkedDate, archive) {
   const existingKeys = new Set(communities.map(community => `${community.builderName.toLowerCase()}|${community.communityName.toLowerCase()}`));
+  const manuallyRetiredKeys = new Set(archive
+    .filter(community => community.removalReason?.includes('user-provided verification'))
+    .map(community => `${community.builderName.toLowerCase()}|${community.communityName.toLowerCase()}`));
   const townByZip = new Map();
   for (const community of communities) if (community.town && !townByZip.has(String(community.zipCode))) townByZip.set(String(community.zipCode), community.town);
   const siteGroups = new Map();
@@ -731,7 +767,7 @@ async function discoverBuilderPages(builders, communities, zipCoordinates, cover
     const name = communityTitle(result.$, schemaName, result.url);
     if (!isCommunityDetail(name, result.url, result.pageText, address.zipCode) || isSoldOut(result.pageText)) return;
     const uniqueKey = `${candidate.builderName.toLowerCase()}|${name.toLowerCase()}`;
-    if (existingKeys.has(uniqueKey)) return;
+    if (existingKeys.has(uniqueKey) || manuallyRetiredKeys.has(uniqueKey)) return;
 
     const contact = extractContact(result.$);
     const priceRange = priceFromPage(communityPageText(result.$, result.pageText));
@@ -849,7 +885,7 @@ async function main() {
   const coverage = makeCoverage(zipCoordinates, result.communities);
   const discovery = knownOnly
     ? emptyDiscovery()
-    : await discoverBuilderPages(discoveryBuilders, result.communities, zipCoordinates, coverage, checkedDate);
+    : await discoverBuilderPages(discoveryBuilders, result.communities, zipCoordinates, coverage, checkedDate, archive);
   if (result.checked === 0 && discovery.sitesChecked === 0 && discovery.builderIndexPagesChecked === 0) {
     throw new Error('No community or builder pages could be reached; existing data was left untouched.');
   }
