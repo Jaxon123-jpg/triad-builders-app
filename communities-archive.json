@@ -405,5 +405,22 @@
     "contactSource": "Automatically checked builder/community page",
     "removedDate": "2026-11-18",
     "removalReason": "Removed builder navigation or city results page; this is not an individual new-home community"
+  },
+  {
+    "key": "Mungo Homes|Meadow Valley",
+    "builderName": "Mungo Homes",
+    "communityName": "Meadow Valley",
+    "town": "High Point",
+    "url": "https://www.mungo.com/communities/the-triad/high-point/meadow-valley",
+    "zipCode": "27265",
+    "priceRangeSourceUrl": "https://www.mungo.com/communities/the-triad/high-",
+    "priceRange": "Mid $300s - Low $500s",
+    "priceRangeChecked": "2026-11-20",
+    "priceRangeSource": "Mungo Homes community pricing",
+    "contactPhone": "8037499000",
+    "contactEmail": "",
+    "contactSource": "Automatically checked builder/community page",
+    "removedDate": "2026-11-20",
+    "removalReason": "Builder/community page indicates the community is sold out or closed"
   }
 ]
