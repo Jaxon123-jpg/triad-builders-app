@@ -422,5 +422,22 @@
     "contactSource": "Automatically checked builder/community page",
     "removedDate": "2026-11-20",
     "removalReason": "Builder/community page indicates the community is sold out or closed"
+  },
+  {
+    "key": "Lennar Homes|Caleb's Creek",
+    "builderName": "Lennar Homes",
+    "communityName": "Caleb's Creek",
+    "town": "Kernersville",
+    "url": "https://www.lennar.com/new-homes/north-carolina/winston-salem/kernersville/calebs-creek",
+    "zipCode": "27284",
+    "priceRange": "From $394,999",
+    "priceRangeChecked": "2026-11-29",
+    "priceRangeSource": "Automatically checked builder/community page",
+    "priceRangeSourceUrl": "https://www.lennar.com/new-homes/north-carolina/winston-salem/kernersville/calebs-creek",
+    "contactPhone": "(800) 295-1039",
+    "contactEmail": "",
+    "contactSource": "Automatically checked builder/community page",
+    "removedDate": "2026-11-29",
+    "removalReason": "Builder/community page indicates the community is sold out or closed"
   }
 ]
