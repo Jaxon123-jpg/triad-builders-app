@@ -439,5 +439,22 @@
     "contactSource": "Automatically checked builder/community page",
     "removedDate": "2026-11-29",
     "removalReason": "Builder/community page indicates the community is sold out or closed"
+  },
+  {
+    "key": "Lennar Homes|Quail Run at Calebs Creek",
+    "builderName": "Lennar Homes",
+    "communityName": "Quail Run at Calebs Creek",
+    "town": "Kernersville",
+    "url": "https://www.lennar.com/new-homes/north-carolina/winston-salem/kernersville/calebs-creek",
+    "zipCode": "27284",
+    "priceRange": "From $394,999",
+    "priceRangeChecked": "2026-11-30",
+    "priceRangeSource": "Automatically checked builder/community page",
+    "contactPhone": "(800) 295-1039",
+    "contactEmail": "",
+    "contactSource": "Automatically checked builder/community page",
+    "priceRangeSourceUrl": "https://www.lennar.com/new-homes/north-carolina/winston-salem/kernersville/calebs-creek",
+    "removedDate": "2026-11-30",
+    "removalReason": "Builder/community page indicates the community is sold out or closed"
   }
 ]
