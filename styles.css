@@ -16,7 +16,7 @@ header {
   text-align: center;
 }
 .header-content { position: relative; z-index: 1; max-width: 1000px; text-shadow: 0 2px 18px rgb(0 0 0 / 55%); }
-.team-logo { position: absolute; top: .75rem; right: max(1.25rem, calc((100% - 1100px) / 2)); z-index: 1; width: clamp(110px, 15vw, 165px); height: auto; }
+.team-logo { position: absolute; top: .75rem; right: max(.35rem, calc((100% - 1100px) / 2 - 1.25rem)); z-index: 1; width: clamp(110px, 15vw, 165px); height: auto; }
 h1 { margin: 0 0 .7rem; font-family: "Playfair Display", "Bodoni 72", Didot, Georgia, serif; font-size: clamp(2.2rem, 6vw, 4.3rem); font-weight: 600; line-height: 1.08; letter-spacing: .015em; }
 header p { margin: 0; color: #fff; font-family: "Playfair Display", "Bodoni 72", Didot, Georgia, serif; font-size: clamp(1.05rem, 2.5vw, 1.45rem); font-weight: 500; letter-spacing: .045em; }
 .photo-credit { position: absolute; right: 1rem; bottom: .65rem; z-index: 1; color: rgb(255 255 255 / 82%); font-size: .7rem; text-decoration: none; }
@@ -33,6 +33,7 @@ main { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem; }
 .community-list { margin: 0; padding-left: 1.2rem; line-height: 1.5; }
 .community-list li { margin: .25rem 0; }
 .community-location, .community-empty { color: #52616a; }
+.community-zip-link { font-weight: 650; text-underline-offset: 2px; }
 .community-empty { margin: .4rem 0; font-size: .95rem; }
 .card p { margin: .4rem 0; line-height: 1.45; overflow-wrap: anywhere; }
 .label { color: #52616a; font-weight: 650; }
@@ -42,7 +43,7 @@ footer { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem 2rem; color: #
 .tab-button { padding: .7rem 1rem; border: 1px solid transparent; border-radius: 8px 8px 0 0; background: transparent; color: #52616a; font: inherit; font-weight: 650; cursor: pointer; }
 .tab-button:hover { background: #e8eff1; color: #123b4a; }
 .tab-button.active { border-color: #d5e0e4; border-bottom-color: #f4f7f8; margin-bottom: -1px; background: #f4f7f8; color: #123b4a; }
-.tab-button:focus-visible, .zip-marker:focus-visible, .zip-quick-button:focus-visible { outline: 3px solid #ec9f43; outline-offset: 2px; }
+.tab-button:focus-visible, .zip-marker:focus-visible, .zip-quick-button:focus-visible, .zip-search:focus-visible { outline: 3px solid #ec9f43; outline-offset: 2px; }
 [role="tabpanel"][hidden] { display: none; }
 .map-intro { margin: 0 0 1rem; color: #52616a; }
 .map-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(270px, .8fr); min-height: 600px; border: 1px solid #dce4e7; border-radius: 10px; overflow: hidden; background: white; }
@@ -50,6 +51,9 @@ footer { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem 2rem; color: #
 .map-sidebar { max-height: 70vh; min-height: 600px; padding: 1rem; overflow-y: auto; }
 .map-sidebar h2 { margin: 0 0 .3rem; color: #123b4a; font-size: 1.15rem; }
 #map-panel-help { margin: 0 0 .8rem; color: #52616a; font-size: .92rem; }
+.zip-search-label { display: block; margin-bottom: .3rem; color: #52616a; font-size: .82rem; font-weight: 650; }
+.zip-search { box-sizing: border-box; width: 100%; margin-bottom: .35rem; padding: .5rem .65rem; border: 1px solid #c7d4d9; border-radius: 6px; background: #fff; color: #123b4a; font: inherit; font-size: .9rem; }
+.zip-search-status { margin: 0 0 .35rem; color: #52616a; font-size: .82rem; }
 .zip-quick-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; max-height: 190px; overflow: auto; padding: .2rem .15rem .55rem; border-bottom: 1px solid #dce4e7; }
 .zip-quick-button { padding: .35rem .15rem; border: 1px solid #d2dde1; border-radius: 5px; background: #f7fafb; color: #123b4a; font: inherit; font-size: .78rem; cursor: pointer; }
 .zip-quick-button:hover, .zip-quick-button.selected { border-color: #08758d; background: #dff2f5; }
@@ -68,7 +72,7 @@ footer { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem 2rem; color: #
 .leaflet-container { font-family: inherit; }
 @media (max-width: 760px) {
   header { min-height: 250px; padding: 3rem 1.25rem; background-position: 58% center; }
-  .team-logo { top: .4rem; right: .8rem; width: 98px; }
+  .team-logo { top: .4rem; right: .1rem; width: 98px; }
   h1 { font-size: clamp(2rem, 9vw, 3rem); }
   .map-layout { grid-template-columns: 1fr; }
   #community-map { height: 55vh; min-height: 380px; }

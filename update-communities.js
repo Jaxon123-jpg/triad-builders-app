@@ -16,6 +16,14 @@ const CONCURRENCY = 2;
 const MIN_REQUEST_GAP_MS = 1000;
 const MAX_FETCH_ATTEMPTS = 3;
 const REMOVED_ZIPS = new Set(['27537', '27021', '27028', '27299', '27205']);
+const CONTACT_ONLY_COMMUNITIES = new Set([
+  'Royal Homes of North Carolina, LLC|Dillon Ridge'
+]);
+const CONTACT_ONLY_BUILDERS = new Set(['Keystone Homes']);
+const KEYSTONE_COMMUNITY_PRICING_EXCEPTIONS = new Set([
+  'Council Creek', 'Trellises'
+]);
+const CONTACT_PRICE = 'Contact builder for pricing details.';
 const DISCOVERY_PATH = /community|communities|neighbou?rhood|new[-_/ ]homes?|new[-_/ ]construction|move[-_/ ]in[-_/ ]ready|available[-_/ ]homes?|homes[-_/ ]for[-_/ ]sale|find[-_/ ]a[-_/ ]home|floor[-_/ ]plans?|our[-_/ ]homes|home[-_/ ]search|locations?/i;
 const COMMUNITY_SIGNAL = /new homes?|new construction|now selling|coming soon|move[- ]in ready|floor plans?|homes? available|available homes?|quick move[- ]in/i;
 const SOLD_OUT_SIGNAL = /sold\s*out|no\s+(?:new\s+)?homes?\s+(?:are\s+)?(?:available|remaining)|all\s+homes?\s+(?:are\s+)?sold|community\s+(?:is\s+)?closed|final\s+home\s+sold/i;
@@ -68,6 +76,12 @@ function easternDate(date = new Date()) {
 
 function clean(value) {
   return String(value || '').replace(/\s+/g, ' ').trim();
+}
+
+function requiresContactPricing(community) {
+  if (CONTACT_ONLY_COMMUNITIES.has(`${community.builderName}|${community.communityName}`)) return true;
+  return CONTACT_ONLY_BUILDERS.has(community.builderName)
+    && !KEYSTONE_COMMUNITY_PRICING_EXCEPTIONS.has(community.communityName);
 }
 
 function wait(ms) {
@@ -213,10 +227,23 @@ function extractCommunityAddress($, schemaEntities, knownZip, townByZip) {
 }
 
 function communityPageText($, fallbackText) {
-  // Keep related-community cards from supplying a different home's price or status.
+  // Keep home plans, available inventory and related-community cards from supplying a
+  // different home's price or status. Only community-level page copy is eligible.
   const main = $('main').first();
   const content = main.length ? main.clone() : $('body').clone();
   content.find('script, style, noscript, nav, footer, header, svg').remove();
+  content.find([
+    '[class*="floorplan" i]', '[id*="floorplan" i]', '[class*="floor-plan" i]', '[id*="floor-plan" i]',
+    '[class*="inventory" i]', '[id*="inventory" i]', '[class*="move-in" i]', '[id*="move-in" i]',
+    '[class*="movein" i]', '[id*="movein" i]', '[class*="quick-move" i]', '[id*="quick-move" i]',
+    '[class*="plan-card" i]', '[id*="plan-card" i]', '[class*="home-card" i]', '[id*="home-card" i]',
+    '[class*="listing-card" i]', '[id*="listing-card" i]'
+  ].join(',')).remove();
+  content.find('h2, h3, h4').each((_, heading) => {
+    if (!/(?:floor\s*plans?|available\s+homes?|move[- ]in\s+ready|quick\s+move[- ]ins?|inventory)/i.test(clean($(heading).text()))) return;
+    const section = $(heading).closest('section, article');
+    if (section.length) section.remove();
+  });
   const text = clean(content.text()) || clean(fallbackText);
   return text.split(/\b(?:nearby communities|communities nearby|related communities)\b/i)[0];
 }
@@ -225,6 +252,16 @@ function priceFromPage(pageText) {
   // Use visible, community-scoped text only. JSON-LD offers and inventory cards can contain
   // a different plan's or a nearby community's price and are not safe starting-price sources.
   return priceFromText(pageText, true);
+}
+
+function communityLevelPrice(community, pageText, sharedPage = false) {
+  let text = pageText;
+  if (community.builderName === 'Arden Group, LLC dba Arden Homes') {
+    // Arden community pages list general community pricing before their separate
+    // available-home and floor-plan sections. Never infer a community price from those lists.
+    text = text.split(/\b(?:available homes|floor plans|move[- ]in ready homes|inventory homes|models at this location)\b/i)[0];
+  }
+  return sharedPage ? priceFromText(text, true) : priceFromPage(text);
 }
 
 function priceFromText(value, includeRounded) {
@@ -575,16 +612,16 @@ async function updateKnownCommunities(communities, archive, zipCoordinates, chec
         community.priceFetchFailures = (community.priceFetchFailures || 0) + 1;
         community.lastPriceFetchFailure = checkedDate;
         if (community.priceFetchFailures >= 7 && community.priceRange) {
-          community.priceRange = '';
-          community.priceRangeSource = 'Unable to verify current price; contact builder';
+          community.priceRange = CONTACT_PRICE;
+          community.priceRangeSource = 'Unable to verify a clear community-wide price; contact builder';
           pricesChanged++;
         }
       } else {
         community.priceFetchFailures = (community.priceFetchFailures || 0) + 1;
         community.lastPriceFetchFailure = checkedDate;
         if (community.priceFetchFailures >= 7 && community.priceRange) {
-          community.priceRange = '';
-          community.priceRangeSource = 'Unable to verify current price; contact builder';
+          community.priceRange = CONTACT_PRICE;
+          community.priceRangeSource = 'Unable to verify a clear community-wide price; contact builder';
           pricesChanged++;
         }
         console.warn(`Could not verify ${community.builderName} — ${community.communityName}: HTTP ${result.status || 'network error'}`);
@@ -602,8 +639,8 @@ async function updateKnownCommunities(communities, archive, zipCoordinates, chec
       community.priceFetchFailures = (community.priceFetchFailures || 0) + 1;
       community.lastPriceFetchFailure = checkedDate;
       if (community.priceFetchFailures >= 7 && community.priceRange) {
-        community.priceRange = '';
-        community.priceRangeSource = 'Unable to verify current price; contact builder';
+        community.priceRange = CONTACT_PRICE;
+        community.priceRangeSource = 'Unable to verify a clear community-wide price; contact builder';
         pricesChanged++;
       }
       console.warn(`Could not isolate ${community.builderName} — ${community.communityName} on a shared community page; kept its existing price and status.`);
@@ -639,25 +676,27 @@ async function updateKnownCommunities(communities, archive, zipCoordinates, chec
       return;
     }
 
-    const nextPrice = sharedPage
-      ? priceFromText(specificText, true)
-      : priceFromPage(specificText);
+    const nextPrice = requiresContactPricing(community)
+      ? CONTACT_PRICE
+      : communityLevelPrice(community, specificText, sharedPage);
     if (nextPrice) {
       const priceChanged = nextPrice !== community.priceRange;
       if (priceChanged) pricesChanged++;
       community.priceRange = nextPrice;
-      community.priceRangeSource = 'Automatically checked builder/community page';
+      community.priceRangeSource = requiresContactPricing(community)
+        ? 'User instruction: no confirmed community-wide price; contact builder'
+        : 'Automatically checked builder/community page';
       community.priceRangeSourceUrl = result.url;
       if (priceChanged) console.log(`Price changed: ${community.builderName} — ${community.communityName}: ${nextPrice}`);
     } else if (!nextPrice && community.priceRange) {
-      community.priceRange = '';
-      community.priceRangeSource = 'Current price not clearly posted; contact builder';
+      community.priceRange = CONTACT_PRICE;
+      community.priceRangeSource = 'Current community-wide price not clearly posted; contact builder';
       community.priceRangeSourceUrl = result.url;
       pricesChanged++;
       console.log(`Cleared unverified price: ${community.builderName} — ${community.communityName}`);
     } else if (!community.priceRangeSourceUrl) {
       community.priceRangeSourceUrl = result.url;
-      community.priceRangeSource = 'Current price not clearly posted; contact builder';
+      community.priceRangeSource = 'Current community-wide price not clearly posted; contact builder';
     }
     kept.push(community);
   });
@@ -770,7 +809,11 @@ async function discoverBuilderPages(builders, communities, zipCoordinates, cover
     if (existingKeys.has(uniqueKey) || manuallyRetiredKeys.has(uniqueKey)) return;
 
     const contact = extractContact(result.$);
-    const priceRange = priceFromPage(communityPageText(result.$, result.pageText));
+    const discoveredCommunity = { builderName: candidate.builderName, communityName: name };
+    const communityPageContent = communityPageText(result.$, result.pageText);
+    const priceRange = requiresContactPricing(discoveredCommunity)
+      ? CONTACT_PRICE
+      : communityLevelPrice(discoveredCommunity, communityPageContent);
     const record = {
       key: `${candidate.builderName}|${name}`,
       builderName: candidate.builderName,
@@ -778,9 +821,13 @@ async function discoverBuilderPages(builders, communities, zipCoordinates, cover
       town: address.town || townByZip.get(address.zipCode) || '',
       url: result.url,
       zipCode: address.zipCode,
-      priceRange: priceRange || 'Not posted; contact builder for current pricing',
+      priceRange: priceRange || CONTACT_PRICE,
       priceRangeChecked: checkedDate,
-      priceRangeSource: priceRange ? 'Automatically checked builder website' : 'No price range found on builder website',
+      priceRangeSource: priceRange
+        ? (requiresContactPricing({ builderName: candidate.builderName, communityName: name })
+          ? 'User instruction: no confirmed community-wide price; contact builder'
+          : 'Automatically checked builder website')
+        : 'No clear community-wide price found on builder website',
       priceRangeSourceUrl: result.url,
       contactPhone: contact.phone,
       contactEmail: contact.email,
@@ -890,6 +937,11 @@ async function main() {
     throw new Error('No community or builder pages could be reached; existing data was left untouched.');
   }
   const added = discovery.added;
+  for (const community of result.communities) {
+    if (typeof community.priceRange === 'string') {
+      community.priceRange = community.priceRange.replace(/^FROM\b/, 'From');
+    }
+  }
   const sorted = result.communities.sort((a, b) =>
     a.builderName.localeCompare(b.builderName) || a.communityName.localeCompare(b.communityName));
   const uniqueArchive = [...new Map(archive.map(item => [`${item.key}|${item.removedDate}`, item])).values()];

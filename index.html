@@ -39,12 +39,15 @@
         <aside class="map-sidebar" aria-live="polite">
           <h2 id="map-panel-title">Community ZIP codes</h2>
           <p id="map-panel-help">Choose a ZIP code marker on the map.</p>
+          <label class="zip-search-label" for="zip-search">Find a ZIP code</label>
+          <input id="zip-search" class="zip-search" type="search" inputmode="numeric" maxlength="5" placeholder="Enter ZIP code" aria-controls="zip-quick-list">
+          <p id="zip-search-status" class="zip-search-status" role="status" aria-live="polite" hidden></p>
           <div id="zip-quick-list" class="zip-quick-list" aria-label="ZIP code buttons"></div>
           <div id="zip-communities" class="zip-communities"></div>
         </aside>
       </div>
       <p id="map-status" class="map-status" role="status" hidden></p>
-      <p class="map-attribution-note">Map tiles © OpenStreetMap contributors. ZIP markers use ZIP Code Tabulation Area centroid coordinates.</p>
+      <p class="map-attribution-note">Map tiles © OpenStreetMap contributors. ZIP outlines use <a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html" target="_blank" rel="noopener noreferrer">Census 2020 ZIP Code Tabulation Areas</a>, which approximate ZIP delivery areas and may differ from USPS routes.</p>
     </section>
   </main>
   <footer>Source: Greensboro Builders Association member directory.</footer>
