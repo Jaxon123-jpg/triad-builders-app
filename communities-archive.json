@@ -422,5 +422,39 @@
     "priceRangeSourceUrl": "https://www.lennar.com/new-homes/north-carolina/winston-salem/archdale/providence-pointe",
     "removedDate": "2026-11-27",
     "removalReason": "User-provided verification: community listing is no longer available and should remain retired."
+  },
+  {
+    "key": "Lennar Homes|Caleb's Creek",
+    "builderName": "Lennar Homes",
+    "communityName": "Caleb's Creek",
+    "town": "Kernersville",
+    "url": "https://www.lennar.com/new-homes/north-carolina/winston-salem/kernersville/calebs-creek",
+    "zipCode": "27284",
+    "priceRange": "Low $200s",
+    "priceRangeChecked": "2026-12-04",
+    "priceRangeSource": "User-provided price correction",
+    "contactPhone": "(800) 295-1039",
+    "contactEmail": "",
+    "contactSource": "Automatically checked builder/community page",
+    "priceRangeSourceUrl": "https://www.lennar.com/new-homes/north-carolina/winston-salem/kernersville/calebs-creek",
+    "removedDate": "2026-12-04",
+    "removalReason": "Builder/community page indicates the community is sold out or closed"
+  },
+  {
+    "key": "Mungo Homes|Meadow Valley",
+    "builderName": "Mungo Homes",
+    "communityName": "Meadow Valley",
+    "town": "High Point",
+    "url": "https://www.mungo.com/communities/the-triad/high-point/meadow-valley",
+    "zipCode": "27265",
+    "priceRangeSourceUrl": "https://www.mungo.com/communities/the-triad/high-",
+    "priceRange": "Mid $300s - Low $500s",
+    "priceRangeChecked": "2026-12-04",
+    "priceRangeSource": "Mungo Homes community pricing",
+    "contactPhone": "8037499000",
+    "contactEmail": "",
+    "contactSource": "Automatically checked builder/community page",
+    "removedDate": "2026-12-04",
+    "removalReason": "Builder/community page indicates the community is sold out or closed"
   }
 ]
