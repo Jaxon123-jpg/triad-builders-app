@@ -456,5 +456,24 @@
     "contactSource": "Automatically checked builder/community page",
     "removedDate": "2026-12-04",
     "removalReason": "Builder/community page indicates the community is sold out or closed"
+  },
+  {
+    "key": "True Homes|Terrace at Border Creek",
+    "builderName": "True Homes",
+    "communityName": "Terrace at Border Creek",
+    "town": "Winston-Salem",
+    "url": "https://www.truehomes.com/new-home-communities/terrace-at-border-creek",
+    "zipCode": "27127",
+    "priceRange": "Contact builder for pricing details.",
+    "priceRangeChecked": "2026-12-03",
+    "priceRangeSource": "Current community-wide price not confirmed; contact builder.",
+    "priceRangeSourceUrl": "https://www.truehomes.com/new-home-communities/terrace-at-border-creek",
+    "contactPhone": "803-824-2900",
+    "contactEmail": "",
+    "contactSource": "Automatically checked builder/community page",
+    "unavailableChecks": 3,
+    "lastUnavailableDate": "2026-12-06",
+    "removedDate": "2026-12-06",
+    "removalReason": "Community page returned HTTP 404"
   }
 ]
