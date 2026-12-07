@@ -475,5 +475,24 @@
     "lastUnavailableDate": "2026-12-06",
     "removedDate": "2026-12-06",
     "removalReason": "Community page returned HTTP 404"
+  },
+  {
+    "key": "True Homes|Caleb's Creek",
+    "builderName": "True Homes",
+    "communityName": "Caleb's Creek",
+    "town": "Kernersville",
+    "url": "https://www.truehomes.com/new-home-communities/calebs-creek",
+    "zipCode": "27284",
+    "priceRange": "Contact builder for pricing details.",
+    "priceRangeChecked": "2026-12-04",
+    "priceRangeSource": "Current community-wide price not clearly posted; contact builder",
+    "priceRangeSourceUrl": "https://www.truehomes.com/new-home-communities/calebs-creek",
+    "contactPhone": "803-824-2900",
+    "contactEmail": "",
+    "contactSource": "Automatically checked builder/community page",
+    "unavailableChecks": 3,
+    "lastUnavailableDate": "2026-12-07",
+    "removedDate": "2026-12-07",
+    "removalReason": "Community page returned HTTP 404"
   }
 ]
