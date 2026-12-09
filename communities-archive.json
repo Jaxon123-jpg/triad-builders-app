@@ -494,5 +494,22 @@
     "lastUnavailableDate": "2026-12-07",
     "removedDate": "2026-12-07",
     "removalReason": "Community page returned HTTP 404"
+  },
+  {
+    "key": "Arden Group, LLC dba Arden Homes|Cottage Hill",
+    "builderName": "Arden Group, LLC dba Arden Homes",
+    "communityName": "Cottage Hill",
+    "town": "Winston-Salem",
+    "url": "https://www.ardenhomes.com/new-homes/north-carolina/winston-salem/winston-salem/cottage-hill",
+    "zipCode": "27106",
+    "priceRange": "Contact builder for pricing details.",
+    "priceRangeChecked": "2026-12-09",
+    "priceRangeSource": "Current community-wide price not clearly posted; contact builder",
+    "contactPhone": "(336) 659-9503",
+    "contactEmail": "crystal@ardenhomes.com",
+    "contactSource": "Automatically checked builder/community page",
+    "priceRangeSourceUrl": "https://www.ardenhomes.com/new-homes/north-carolina/winston-salem/winston-salem/cottage-hill",
+    "removedDate": "2026-12-09",
+    "removalReason": "Builder/community page indicates the community is sold out or closed"
   }
 ]
