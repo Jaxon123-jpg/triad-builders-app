@@ -1,6 +1,6 @@
 {
-  "lastCheckedAt": "2026-12-17T11:48:07.759Z",
-  "lastCheckedEasternDate": "2026-12-17",
+  "lastCheckedAt": "2026-12-18T11:29:30.583Z",
+  "lastCheckedEasternDate": "2026-12-18",
   "status": "partial",
   "incompleteReasons": [
     "Some existing community pages were not checked successfully.",
@@ -27,7 +27,7 @@
   "builderIndexPagesUnavailable": 0,
   "communityPagesUnavailable": 13,
   "sharedPageRecordsUnparsed": 4,
-  "pricesChanged": 108,
+  "pricesChanged": 110,
   "communitiesAdded": 0,
   "communitiesRemoved": 0
 }
