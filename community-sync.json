@@ -1,18 +1,18 @@
 {
-  "lastCheckedAt": "2026-12-26T11:48:35.347Z",
-  "lastCheckedEasternDate": "2026-12-26",
+  "lastCheckedAt": "2026-12-27T11:57:30.595Z",
+  "lastCheckedEasternDate": "2026-12-27",
   "status": "partial",
   "incompleteReasons": [
     "Some existing community pages were not checked successfully.",
-    "31 community pages were unavailable.",
+    "12 community pages were unavailable.",
     "4 shared community records could not be isolated."
   ],
   "refreshScope": "known-community-refresh",
   "discoveryBatch": null,
   "discoveryBatchCount": null,
-  "knownCommunitiesTotal": 210,
-  "knownCommunitiesChecked": 179,
-  "communityCheckCoverage": 0.852,
+  "knownCommunitiesTotal": 215,
+  "knownCommunitiesChecked": 203,
+  "communityCheckCoverage": 0.944,
   "builderSitesTotal": 0,
   "builderSitesChecked": 0,
   "builderSiteCoverage": 1,
@@ -25,9 +25,9 @@
   "builderIndexPagesTotal": 0,
   "builderIndexPagesChecked": 0,
   "builderIndexPagesUnavailable": 0,
-  "communityPagesUnavailable": 31,
+  "communityPagesUnavailable": 12,
   "sharedPageRecordsUnparsed": 4,
-  "pricesChanged": 110,
+  "pricesChanged": 114,
   "communitiesAdded": 0,
   "communitiesRemoved": 0
 }
