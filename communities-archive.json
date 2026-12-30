@@ -511,5 +511,23 @@
     "priceRangeSourceUrl": "https://www.ardenhomes.com/new-homes/north-carolina/winston-salem/winston-salem/cottage-hill",
     "removedDate": "2026-12-09",
     "removalReason": "Builder/community page indicates the community is sold out or closed"
+  },
+  {
+    "key": "Nova Triad Homes|The Landing at Sycamore Creek",
+    "builderName": "Nova Triad Homes",
+    "communityName": "The Landing at Sycamore Creek",
+    "town": "High Point",
+    "url": "https://www.novatriad.com/sycamore-creek",
+    "zipCode": "27265",
+    "status": "Listed by builder",
+    "priceRange": "Contact builder for pricing details.",
+    "priceRangeChecked": "2026-12-30",
+    "priceRangeSource": "Current community-wide price not clearly posted; contact builder",
+    "contactPhone": "336-291-8592",
+    "contactEmail": "sales@novatriad.com",
+    "contactSource": "Automatically checked builder/community page",
+    "priceRangeSourceUrl": "https://www.novatriad.com/sycamore-creek",
+    "removedDate": "2026-12-30",
+    "removalReason": "Builder/community page indicates the community is sold out or closed"
   }
 ]
